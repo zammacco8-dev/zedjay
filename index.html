@@ -629,7 +629,6 @@
       },
 
       // CALENDARIO GOOGLE (colonna speculare a destra):
-      // Inserisci qui sotto il tuo CALENDAR_ID e la tua API_KEY.
       calendar: {
         enabled: true,
         kicker: "CALENDARIO",
@@ -808,10 +807,14 @@
       const hasKey = cfg.API_KEY && !cfg.API_KEY.startsWith("INSERISCI_QUI");
       if (!hasId || !hasKey) return normalizeCalendarEvents(cfg.fallbackEvents || []);
 
+      const sixMonthsAgo = new Date();
+      sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
+
       const url = new URL(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(cfg.CALENDAR_ID)}/events`);
       url.searchParams.set("key", cfg.API_KEY);
       url.searchParams.set("singleEvents", "true");
       url.searchParams.set("orderBy", "startTime");
+      url.searchParams.set("timeMin", sixMonthsAgo.toISOString());
       url.searchParams.set("maxResults", String(cfg.maxResults || 250));
 
       try {
