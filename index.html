@@ -186,12 +186,14 @@
       .links { margin-top:clamp(35px, 10vh, 100px); }
       .contact-gap { height:clamp(20px, 5vh, 42px); }
     }
-    /* La ticker resta proporzionata anche sui display stretti. */
-    @media (max-width:560px) {
+    /* Evita l'ingrandimento della ticker sui browser mobile, incluso Safari iOS. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    @media (max-width:767px) {
       .ticker span {
-        font-size:clamp(8px, 2.5vw, 10px);
-        letter-spacing:.12em;
-        padding-right:30px;
+        font-size:7px !important;
+        line-height:1.2;
+        letter-spacing:.08em;
+        padding-right:22px;
       }
     }
     @media (prefers-reduced-motion:reduce) { .ticker-track { animation:none; } }
