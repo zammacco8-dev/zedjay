@@ -149,7 +149,6 @@
       padding:clamp(24px, min(7vw, 6vh), 68px) clamp(22px,6vw,58px) 0;
     }
 
-    /* HEADER: Due colonne speculari, adattive in orizzontale e verticale */
     header {
       display:grid;
       grid-template-columns:repeat(2, minmax(0, 1fr));
@@ -197,7 +196,6 @@
       line-height:1;
     }
 
-    /* Box speculari: IN EVIDENZA e CALENDARIO stessa struttura, scala fluida H & V */
     .panel-box {
       width:100%;
       border-left:1px solid rgba(255,255,255,.35);
@@ -246,7 +244,10 @@
     }
     .spotlight-video {
       position:relative;
+      flex:0 0 auto;
       width:100%;
+      max-width:100%;
+      max-height:min(22vw, 24vh, 190px);
       aspect-ratio:16 / 9;
       background:#000;
       border:1px solid rgba(255,255,255,.22);
@@ -257,10 +258,11 @@
       inset:0;
       width:100%;
       height:100%;
+      max-width:100%;
+      max-height:100%;
       border:0;
     }
 
-    /* CALENDARIO SPECULARE */
     .calendar-list {
       display:flex;
       flex-direction:column;
@@ -320,7 +322,6 @@
       flex:0 0 auto;
     }
 
-    /* LINK SOCIAL IN ALTO (sopra Biografia) */
     .top-links {
       margin:clamp(28px, min(5vw, 5vh), 64px) 0 clamp(44px, min(7vw, 7vh), 88px);
       display:flex;
@@ -328,7 +329,6 @@
       gap:clamp(11px, min(1.6vw, 1.8vh), 16px);
     }
 
-    /* BIOGRAFIA E VISIONE */
     .intro {
       font-size:clamp(10px, min(1.55vw, 1.8vh), 14px);
       line-height:1.45;
@@ -349,7 +349,6 @@
       color:var(--muted);
     }
 
-    /* CONTATTI DIRETTI IN BASSO (WhatsApp & Email) */
     .links {
       margin:clamp(85px, min(28vw, 22vh), 290px) 0 clamp(36px, min(6vw, 6vh), 72px);
       display:flex;
@@ -380,7 +379,6 @@
     }
     .link-row .solid { fill:currentColor; stroke:none; }
 
-    /* TICKER NEWS */
     .ticker {
       position:relative;
       left:50%;
@@ -406,7 +404,6 @@
     }
     @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
 
-    /* DOWNLOAD */
     .downloads { margin-top:clamp(44px, min(7vw, 7vh), 88px); padding:clamp(12px, 1.8vw, 18px) 0; }
     .downloads-head { display:flex; align-items:flex-start; gap:clamp(14px, min(5vw, 4vh), 58px); margin-bottom:clamp(16px, 2.5vh, 24px); }
     .downloads h2 { flex:0 0 auto; font-size:clamp(11px, min(1.4vw, 1.6vh), 13px); font-weight:500; letter-spacing:.3em; margin:0; }
@@ -435,7 +432,6 @@
     .extra-text-section { margin:0; color:var(--muted); font-size:clamp(10px, min(1.55vw, 1.8vh), 14px); line-height:1.45; text-align:justify; }
     .extra-text-section p { margin:0 0 1.1em; }
 
-    /* GALLERY TRA BIOGRAFIA E VISIONE */
     .gallery-strip {
       width:100vw; position:relative; left:50%; transform:translateX(-50%);
       overflow:hidden;
@@ -485,6 +481,7 @@
       .hero-left,
       .hero-right { max-width:100%; justify-self:stretch; padding-right:0; }
       .hero-spacer { display:none !important; }
+      .spotlight-video { max-height:none; }
       .links { margin-top:clamp(75px, 25vw, 160px); }
       .link-row { gap:10px; }
       .downloads-head { gap:14px; flex-wrap:wrap; }
@@ -503,7 +500,6 @@
       }
     }
 
-    /* Overlay iniziale opacizzato con scritta ENTRA */
     #enter-overlay {
       position:fixed;
       inset:0;
@@ -551,12 +547,10 @@
 
   <div class="backdrop" aria-hidden="true"></div>
   <main class="site">
-    <!-- 1. STRISCIA SCORREVOLE IN ALTO -->
     <div class="ticker" aria-label="News">
       <div class="ticker-track" id="tickerTrack"></div>
     </div>
 
-    <!-- 2. HEADER: LOGO + IN EVIDENZA A SINISTRA, CALENDARIO SPECULARE A DESTRA -->
     <header>
       <div class="hero-col hero-left" id="spotlightSlot" aria-label="Logo e In evidenza">
         <img class="brand-logo" id="brandLogo" src="assets/logo.png" alt="Logo ZEDJAY — Gianmarco Tomei Beatmaker e Music Producer"
@@ -571,24 +565,18 @@
       </div>
     </header>
 
-    <!-- 3. LINK SOCIAL E PROGETTI (sopra la biografia) -->
     <nav class="top-links" id="topLinks" aria-label="Social e Progetti"></nav>
 
-    <!-- 4. BIOGRAFIA -->
     <section class="intro text-section" id="bioSection" aria-label="Biografia"></section>
 
-    <!-- 5. GALLERIA SCORREVOLE (tra Biografia e Visione) -->
     <section class="gallery-strip" id="gallerySection" aria-label="Gallery immagini">
       <div class="gallery-track" id="galleryTrack"></div>
     </section>
 
-    <!-- 6. VISIONE -->
     <section class="story text-section" id="visionSection" aria-label="Visione"></section>
 
-    <!-- 7. CONTATTI DIRETTI (WhatsApp ed Email nella loro posizione) -->
     <nav class="links" id="contactLinks" aria-label="Contatti diretti"></nav>
 
-    <!-- 8. DOWNLOAD -->
     <section class="downloads" aria-label="Download">
       <div class="downloads-head">
         <h2 id="downloadsTitle">DOWNLOAD</h2>
@@ -892,16 +880,12 @@
             box.style.height = `${leftHeight}px`;
             box.style.minHeight = `${leftHeight}px`;
             box.style.maxHeight = `${leftHeight}px`;
-          } else {
-            box.style.height = "";
-            box.style.minHeight = "";
-            box.style.maxHeight = "";
           }
         } else {
           calendarSpacer.style.height = "0px";
-          box.style.height = "";
-          box.style.minHeight = "";
-          box.style.maxHeight = "";
+          box.style.height = "auto";
+          box.style.minHeight = "0";
+          box.style.maxHeight = "none";
         }
 
         list.replaceChildren();
