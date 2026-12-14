@@ -149,23 +149,22 @@
       padding:clamp(24px, min(7vw, 6vh), 68px) clamp(22px,6vw,58px) 0;
     }
 
-    /* HEADER: Due colonne speculari di pari larghezza e altezza */
+    /* HEADER: Due colonne speculari, adattive in orizzontale e verticale */
     header {
-      min-height:clamp(210px, min(40vw, 42vh), 410px);
       display:grid;
       grid-template-columns:repeat(2, minmax(0, 1fr));
-      align-items:stretch;
+      align-items:start;
       gap:clamp(16px, 3vw, 36px);
       padding-bottom:clamp(18px, min(3vw, 3.5vh), 32px);
     }
     .hero-col {
       display:flex;
       flex-direction:column;
-      justify-content:flex-end;
+      justify-content:flex-start;
       align-items:flex-start;
-      gap:clamp(10px, 1.8vw, 16px);
+      gap:clamp(10px, min(1.8vw, 2vh), 16px);
       width:100%;
-      max-width:clamp(170px, min(36vw, 35vh), 320px);
+      max-width:clamp(170px, min(36vw, 44vh), 340px);
       text-align:left;
     }
     .hero-left {
@@ -180,31 +179,48 @@
       width:100%;
       flex:0 0 auto;
     }
-    .brand-logo { display:block; width:clamp(100px, min(27vw, 25vh), 170px); height:auto; object-fit:contain; margin:0; flex:0 0 auto; }
-    .brand-fallback { font-size:clamp(30px, min(8vw, 7vh), 52px); font-weight:1000; font-style:italic; letter-spacing:-.08em; transform:skew(-10deg); margin:0; line-height:1; }
+    .brand-logo {
+      display:block;
+      width:clamp(100px, min(27vw, 25vh), 170px);
+      height:auto;
+      object-fit:contain;
+      margin:0;
+      flex:0 0 auto;
+    }
+    .brand-fallback {
+      font-size:clamp(30px, min(8vw, 7vh), 52px);
+      font-weight:1000;
+      font-style:italic;
+      letter-spacing:-.08em;
+      transform:skew(-10deg);
+      margin:0;
+      line-height:1;
+    }
 
-    /* Contenitore Spotlight / Citazione / Media */
-    .spotlight-box {
+    /* Box speculari: IN EVIDENZA e CALENDARIO stessa struttura, scala fluida H & V */
+    .panel-box {
       width:100%;
       border-left:1px solid rgba(255,255,255,.35);
-      padding-left:clamp(10px, 1.5vw, 16px);
+      padding-left:clamp(10px, min(1.5vw, 1.8vh), 16px);
       display:flex;
       flex-direction:column;
-      gap:8px;
+      gap:clamp(6px, min(1vw, 1.2vh), 10px);
+      overflow:hidden;
     }
-    .spotlight-kicker {
-      font-size:clamp(8px, 1vw, 10px);
+    .panel-kicker {
+      font-size:clamp(8px, min(1vw, 1.2vh), 10px);
       letter-spacing:.28em;
       text-transform:uppercase;
       color:rgba(255,255,255,.55);
+      flex:0 0 auto;
     }
     .spotlight-text {
-      font-size:clamp(9.5px, min(1.35vw, 1.55vh), 13px);
-      line-height:1.42;
+      font-size:clamp(9px, min(1.3vw, 1.55vh), 12.5px);
+      line-height:1.4;
       letter-spacing:.14em;
       color:var(--muted);
     }
-    .spotlight-text p { margin:0 0 6px; }
+    .spotlight-text p { margin:0 0 clamp(4px, .8vh, 6px); }
     .spotlight-text p:last-child { margin-bottom:0; }
     .spotlight-link {
       display:inline-flex;
@@ -212,7 +228,7 @@
       gap:6px;
       color:var(--white);
       text-decoration:none;
-      font-size:clamp(9px, 1.2vw, 11px);
+      font-size:clamp(8.5px, min(1.15vw, 1.4vh), 11px);
       letter-spacing:.22em;
       text-transform:uppercase;
       border-bottom:1px solid rgba(255,255,255,.45);
@@ -224,13 +240,15 @@
     .spotlight-image {
       display:block;
       width:100%;
-      max-height:clamp(110px, 18vw, 175px);
+      max-height:clamp(95px, min(17vw, 20vh), 165px);
       object-fit:cover;
       border:1px solid rgba(255,255,255,.18);
     }
     .spotlight-video {
       position:relative;
       width:100%;
+      max-width:100%;
+      max-height:clamp(95px, min(18vw, 21vh), 175px);
       aspect-ratio:16 / 9;
       background:#000;
       border:1px solid rgba(255,255,255,.22);
@@ -244,22 +262,13 @@
       border:0;
     }
 
-    /* SEZIONE CALENDARIO SPECULARE (stessa larghezza/altezza, nessuna scrollbar, senza divisori) */
-    .calendar-box {
-      width:100%;
-      border-left:1px solid rgba(255,255,255,.35);
-      padding-left:clamp(10px, 1.5vw, 16px);
-      display:flex;
-      flex-direction:column;
-      justify-content:space-between;
-      gap:8px;
-      overflow:hidden;
-    }
+    /* CALENDARIO SPECULARE */
     .calendar-list {
       display:flex;
       flex-direction:column;
-      gap:clamp(5px, .85vw, 8px);
+      gap:clamp(5px, min(.85vw, 1vh), 8px);
       overflow:hidden;
+      flex:1 1 auto;
     }
     .cal-item {
       display:flex;
@@ -271,20 +280,20 @@
     }
     .cal-day {
       flex:0 0 auto;
-      font-size:clamp(8.5px, 1.05vw, 10.5px);
+      font-size:clamp(8px, min(1.05vw, 1.3vh), 10.5px);
       text-transform:uppercase;
       color:rgba(255,255,255,.72);
     }
     .cal-date {
       flex:0 0 auto;
-      font-size:clamp(9.5px, 1.25vw, 12px);
+      font-size:clamp(9px, min(1.25vw, 1.5vh), 12px);
       font-weight:700;
       color:var(--white);
     }
     .cal-note {
       flex:1 1 auto;
       min-width:0;
-      font-size:clamp(9px, 1.15vw, 11px);
+      font-size:clamp(8.5px, min(1.15vw, 1.4vh), 11px);
       color:var(--muted);
       white-space:nowrap;
       overflow:hidden;
@@ -294,7 +303,7 @@
       color:rgba(255,255,255,.95);
     }
     .cal-item.is-next .cal-date {
-      font-size:clamp(10px, 1.35vw, 13px);
+      font-size:clamp(9.5px, min(1.35vw, 1.6vh), 13px);
       color:#ffffff;
     }
     .cal-item.is-next .cal-note {
@@ -302,14 +311,15 @@
       font-weight:700;
     }
     .calendar-detail {
-      min-height:1.4em;
-      font-size:clamp(8.5px, 1.1vw, 10.5px);
-      line-height:1.38;
+      min-height:1.3em;
+      font-size:clamp(8px, min(1.1vw, 1.35vh), 10.5px);
+      line-height:1.35;
       letter-spacing:.12em;
       color:rgba(255,255,255,.62);
       white-space:nowrap;
       overflow:hidden;
       text-overflow:ellipsis;
+      flex:0 0 auto;
     }
 
     /* LINK SOCIAL IN ALTO (sopra Biografia) */
@@ -472,7 +482,6 @@
       .site { padding-left:clamp(16px, 5.5vw, 22px); padding-right:clamp(16px, 5.5vw, 22px); }
       header {
         grid-template-columns:1fr;
-        min-height:auto;
         gap:24px;
       }
       .hero-left,
@@ -484,7 +493,7 @@
       .download-description { flex-basis:100%; }
     }
     @media (max-height:520px) and (orientation:landscape) {
-      header { min-height:clamp(140px, 34vh, 220px); }
+      header { gap:14px; }
       .links { margin-top:clamp(45px, 12vh, 120px); }
     }
     @media (max-width:767px) {
@@ -596,13 +605,7 @@
   </main>
 
   <script>
-    /* ================================================================
-       PANNELLO CONTENUTI ZEDJAY — MODIFICA SOLO QUESTA PARTE
-       Per aggiornare il sito cambia i testi tra virgolette qui sotto.
-       Non serve modificare le funzioni più in basso.
-       ================================================================ */
     const SITE_CONTENT = {
-      // NEWS: scrivi le notizie una sola volta. Il sito duplica da sé la striscia per il loop.
       news: [
         "PRESTO FUORI NUOVA MUSICA",
         "TORNANO I NATIVITY IN BLACK, UN OMAGGIO AD OZZY E AI BLACK SABBATH",
@@ -614,12 +617,11 @@
         "VIENI A TROVARMI NELLA TANA E CUCINIAMO INSIEME UN PIATTO ORIGINALE"
       ],
 
-      // SPAZIO IN EVIDENZA (sotto il logo a sinistra):
       spotlight: {
         enabled: true,
         kicker: "IN EVIDENZA",
         lines: [
-          "“Zedjay, ma un cazzo di cambio lo vuoi fare o no</strong> ogni tanto. Il beat è molto molto bello, e la scelta del sample è perfetta”",
+          "“Zedjay, ma un cazzo di cambio lo vuoi fare o no ogni tanto. Il beat è molto molto bello, e la scelta del sample è perfetta”",
           "<em>— Big Fish, Ep.10 La Bodega</em>"
         ],
         linkLabel: "",
@@ -628,7 +630,6 @@
         youtubeUrl: "https://youtu.be/GOAl2Pr5cAc?si=UsIoSeEwznjUPwqS"
       },
 
-      // CALENDARIO GOOGLE (colonna speculare a destra):
       calendar: {
         enabled: true,
         kicker: "CALENDARIO",
@@ -639,7 +640,6 @@
         fallbackEvents: []
       },
 
-      // BIOGRAFIA: ogni elemento dell'elenco è un paragrafo.
       biography: {
         title: "BIOGRAFIA",
         paragraphs: [
@@ -652,7 +652,6 @@
         ]
       },
 
-      // VISIONE: anche qui un elemento = un paragrafo.
       vision: {
         title: "VISIONE",
         paragraphs: [
@@ -661,7 +660,6 @@
         ]
       },
 
-      // LINK: i link normali vanno sopra la Biografia.
       links: [
         { label: "facebook.com/gianmarcozedjay/", url: "https://www.facebook.com/gianmarcozedjay/", icon: "facebook" },
         { label: "youtube.com/zamakazedjay", url: "https://www.youtube.com/@zamakazedjay", icon: "youtube" },
@@ -674,14 +672,12 @@
         { label: "zammacco8@gmail.com", url: "mailto:zammacco8@gmail.com", icon: "mail", group: "contact" }
       ],
 
-      // DOWNLOAD: cambia descrizione e aggiungi un oggetto per ogni file presente in downloads/.
       downloadTitle: "DOWNLOAD",
       downloadDescription: "Scarica gratuitamente la mappatura custom creata da zedjay per traktor 4 pro e che ti da la possibilità di comandare ancora più profondamente la daw.",
       downloads: [
         { name: "Zedjay Traktor 4 Pro Maps (.zip)", file: "downloads/Zedjay Traktor 4PRO maps.zip" }
       ],
 
-      // GALLERY: inserisci qui i nomi esatti dei file dentro assets/gallery/.
       galleryImages: [
         "foto-01.PNG",
         "foto-02.PNG",
@@ -690,15 +686,11 @@
         "foto-05.PNG"
       ],
 
-      // ALTRE SEZIONI: duplica un blocco { title, paragraphs } per aggiungerne quante vuoi.
       extraSections: [],
 
       footer: "© ZEDJAY 2026 · ALL RIGHTS RESERVED"
     };
 
-    /* ================================================================
-       DA QUI IN POI NON È NECESSARIO MODIFICARE IL CODICE
-       ================================================================ */
     const iconSvg = {
       facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z"/></svg>',
       youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>',
@@ -722,11 +714,12 @@
       if (!data || !data.enabled) return;
 
       const box = document.createElement("div");
-      box.className = "spotlight-box";
+      box.className = "panel-box";
+      box.id = "spotlightPanelBox";
 
       if (data.kicker) {
         const kicker = document.createElement("div");
-        kicker.className = "spotlight-kicker";
+        kicker.className = "panel-kicker";
         kicker.textContent = data.kicker;
         box.appendChild(kicker);
       }
@@ -756,7 +749,7 @@
         textWrap.className = "spotlight-text";
         data.lines.forEach(line => {
           const p = document.createElement("p");
-          p.innerHTML = line;
+          p.textContent = line.replace(/<[^>]*>/g, "");
           textWrap.appendChild(p);
         });
         box.appendChild(textWrap);
@@ -842,11 +835,12 @@
       if (!cfg || !cfg.enabled) return;
 
       const box = document.createElement("div");
-      box.className = "calendar-box";
+      box.className = "panel-box";
+      box.id = "calendarPanelBox";
 
       if (cfg.kicker) {
         const kicker = document.createElement("div");
-        kicker.className = "spotlight-kicker";
+        kicker.className = "panel-kicker";
         kicker.textContent = cfg.kicker;
         box.appendChild(kicker);
       }
@@ -886,23 +880,28 @@
         return row;
       }
 
-      function syncHeightAndPastEvents() {
+      function syncSpecularityAndEvents() {
+        const leftSpotlightBox = document.getElementById("spotlightPanelBox");
+        const leftLogo = spotlightSlot.querySelector(".brand-logo:not([hidden]), .brand-fallback:not([hidden])");
+
         if (window.innerWidth > 560) {
-          const leftSpotlightBox = spotlightSlot.querySelector(".spotlight-box");
-          const leftLogo = spotlightSlot.querySelector(".brand-logo:not([hidden]), .brand-fallback:not([hidden])");
-          const slotRect = spotlightSlot.getBoundingClientRect();
-          const boxRect = leftSpotlightBox ? leftSpotlightBox.getBoundingClientRect() : null;
           const logoRect = leftLogo ? leftLogo.getBoundingClientRect() : null;
           const spacerHeight = logoRect ? Math.max(0, Math.round(logoRect.height + 10)) : 0;
           calendarSpacer.style.height = `${spacerHeight}px`;
 
-          const targetBoxHeight = boxRect && boxRect.height > 0
-            ? Math.round(boxRect.height)
-            : Math.max(120, Math.round(slotRect.height - spacerHeight));
-          box.style.minHeight = `${targetBoxHeight}px`;
-          box.style.maxHeight = `${targetBoxHeight}px`;
+          const leftHeight = leftSpotlightBox ? Math.round(leftSpotlightBox.getBoundingClientRect().height) : 0;
+          if (leftHeight > 0) {
+            box.style.height = `${leftHeight}px`;
+            box.style.minHeight = `${leftHeight}px`;
+            box.style.maxHeight = `${leftHeight}px`;
+          } else {
+            box.style.height = "";
+            box.style.minHeight = "";
+            box.style.maxHeight = "";
+          }
         } else {
           calendarSpacer.style.height = "0px";
+          box.style.height = "";
           box.style.minHeight = "";
           box.style.maxHeight = "";
         }
@@ -924,9 +923,9 @@
         list.appendChild(nextRow);
         detailLine.textContent = nextEvent.detail || "";
 
-        const availableListHeight = Math.max(0, box.clientHeight - (cfg.kicker ? 24 : 0) - detailLine.offsetHeight - 16);
-
+        const availableListHeight = Math.max(0, list.clientHeight);
         const includedRows = [nextRow];
+
         for (const pastEv of pastEvents) {
           const candidateRow = buildRowElement(pastEv, false);
           list.insertBefore(candidateRow, includedRows[0]);
@@ -943,7 +942,7 @@
         const result = await fetchGoogleCalendarEvents(cfg);
         currentEvents = result.events;
         currentStatus = result.status;
-        syncHeightAndPastEvents();
+        syncSpecularityAndEvents();
       }
 
       refreshCalendar();
@@ -952,10 +951,10 @@
       }
 
       if (typeof ResizeObserver !== "undefined") {
-        const ro = new ResizeObserver(() => syncHeightAndPastEvents());
+        const ro = new ResizeObserver(() => syncSpecularityAndEvents());
         ro.observe(spotlightSlot);
       }
-      window.addEventListener("resize", syncHeightAndPastEvents);
+      window.addEventListener("resize", syncSpecularityAndEvents);
     }
     initCalendar();
 
@@ -1090,7 +1089,6 @@
     });
     document.querySelector("footer").textContent = SITE_CONTENT.footer;
 
-    // Gestione overlay ENTRA e colonna sonora di sottofondo
     const enterOverlay = document.getElementById("enter-overlay");
     const enterBtn = document.getElementById("enter-btn");
     const bgMusic = document.getElementById("bg-music");
@@ -1103,3 +1101,4 @@
   </script>
 </body>
 </html>
+```[cite: 16]
