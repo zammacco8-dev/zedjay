@@ -805,25 +805,31 @@
     async function fetchGoogleCalendarEvents(cfg) {
       const hasId = cfg.CALENDAR_ID && !cfg.CALENDAR_ID.startsWith("INSERISCI_QUI");
       const hasKey = cfg.API_KEY && !cfg.API_KEY.startsWith("INSERISCI_QUI");
-      if (!hasId || !hasKey) return normalizeCalendarEvents(cfg.fallbackEvents || []);
-
-      const sixMonthsAgo = new Date();
-      sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
+      if (!hasId || !hasKey) {
+        return { events: normalizeCalendarEvents(cfg.fallbackEvents || []), status: "" };
+      }
 
       const url = new URL(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(cfg.CALENDAR_ID)}/events`);
       url.searchParams.set("key", cfg.API_KEY);
       url.searchParams.set("singleEvents", "true");
       url.searchParams.set("orderBy", "startTime");
-      url.searchParams.set("timeMin", sixMonthsAgo.toISOString());
+      url.searchParams.set("timeMin", "2026-01-01T00:00:00Z");
       url.searchParams.set("maxResults", String(cfg.maxResults || 250));
 
       try {
         const res = await fetch(url.toString(), { cache: "no-store" });
-        if (!res.ok) throw new Error("Calendar fetch failed");
         const data = await res.json();
-        return normalizeCalendarEvents(data.items || []);
+        if (!res.ok) {
+          const msg = data?.error?.message || `Errore API (${res.status})`;
+          return { events: normalizeCalendarEvents(cfg.fallbackEvents || []), status: msg };
+        }
+        const normalized = normalizeCalendarEvents(data.items || []);
+        return {
+          events: normalized,
+          status: normalized.length ? "" : "Nessuna data dal 2026"
+        };
       } catch {
-        return normalizeCalendarEvents(cfg.fallbackEvents || []);
+        return { events: normalizeCalendarEvents(cfg.fallbackEvents || []), status: "Connessione calendario non riuscita" };
       }
     }
 
@@ -856,6 +862,7 @@
       container.appendChild(box);
 
       let currentEvents = [];
+      let currentStatus = "";
 
       function buildRowElement(ev, isNext) {
         const row = document.createElement("div");
@@ -902,7 +909,7 @@
 
         list.replaceChildren();
         if (!currentEvents.length) {
-          detailLine.textContent = "";
+          detailLine.textContent = currentStatus;
           return;
         }
 
@@ -933,7 +940,9 @@
       }
 
       async function refreshCalendar() {
-        currentEvents = await fetchGoogleCalendarEvents(cfg);
+        const result = await fetchGoogleCalendarEvents(cfg);
+        currentEvents = result.events;
+        currentStatus = result.status;
         syncHeightAndPastEvents();
       }
 
