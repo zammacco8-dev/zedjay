@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zammacco8-dev.github.io/zedjay/sitemap.xml
