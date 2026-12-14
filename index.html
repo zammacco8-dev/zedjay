@@ -855,11 +855,18 @@
         let nextIdx = events.findIndex(ev => ev.ts >= now);
         if (nextIdx === -1) nextIdx = events.length - 1;
 
-        const visibleFutureCount = Math.max(8, Number(cfg.visibleFutureCount ?? 8));
-        const visibleSlice = events.slice(nextIdx, nextIdx + visibleFutureCount);
+        const visibleCount = Math.max(8, Number(cfg.visibleCount ?? 8));
+        let startIdx = Math.max(0, nextIdx - 3);
+        let endIdx = Math.min(events.length, startIdx + visibleCount);
+
+        // Se siamo vicini alla fine, recupera gli eventi precedenti
+        // per mostrare comunque fino ad almeno 8 date, quando disponibili.
+        startIdx = Math.max(0, endIdx - visibleCount);
+
+        const visibleSlice = events.slice(startIdx, endIdx);
 
         visibleSlice.forEach((ev, idx) => {
-          const isNext = idx === 0;
+          const isNext = (startIdx + idx) === nextIdx;
           list.appendChild(buildRowElement(ev, isNext));
         });
 
