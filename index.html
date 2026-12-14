@@ -146,25 +146,26 @@
       display:flex;
       flex-direction:column;
       margin:auto;
-      padding:clamp(18px, min(6vw, 5vh), 54px) clamp(22px,6vw,58px) 0;
+      padding:clamp(24px, min(7vw, 6vh), 68px) clamp(22px,6vw,58px) 0;
     }
 
-    /* HEADER SPECULARE: Box a sinistra + Logo spostato a destra sopra la biografia */
+    /* HEADER: Logo sopra a IN EVIDENZA a sinistra */
     header {
-      min-height:clamp(180px, min(36vw, 38vh), 365px);
+      min-height:clamp(210px, min(40vw, 42vh), 410px);
       display:grid;
       grid-template-columns:minmax(0, 1fr) auto;
       align-items:end;
-      gap:clamp(14px, 3vw, 36px);
-      padding-bottom:clamp(10px, min(1.8vw, 2vh), 18px);
+      gap:clamp(16px, 3vw, 36px);
+      padding-bottom:clamp(18px, min(3vw, 3.5vh), 32px);
     }
     .hero-left {
       display:flex;
       flex-direction:column;
       justify-content:flex-end;
       align-items:flex-start;
+      gap:clamp(10px, 1.8vw, 16px);
       width:100%;
-      max-width:clamp(160px, min(34vw, 34vh), 300px);
+      max-width:clamp(170px, min(36vw, 35vh), 320px);
       justify-self:start;
       text-align:left;
     }
@@ -176,7 +177,7 @@
       justify-self:end;
       padding-right:clamp(4px, 2vw, 28px);
     }
-    .brand-logo { display:block; width:clamp(100px, min(27vw, 25vh), 170px); height:auto; object-fit:contain; margin:0 0 2px auto; }
+    .brand-logo { display:block; width:clamp(100px, min(27vw, 25vh), 170px); height:auto; object-fit:contain; margin:0; }
     .brand-fallback { font-size:clamp(30px, min(8vw, 7vh), 52px); font-weight:1000; font-style:italic; letter-spacing:-.08em; transform:skew(-10deg); margin:0; line-height:1; }
 
     /* Contenitore Spotlight / Citazione / Media */
@@ -196,7 +197,7 @@
     }
     .spotlight-text {
       font-size:clamp(9.5px, min(1.35vw, 1.55vh), 13px);
-      line-height:1.38;
+      line-height:1.42;
       letter-spacing:.14em;
       color:var(--muted);
     }
@@ -242,39 +243,39 @@
 
     /* LINK SOCIAL IN ALTO (sopra Biografia) */
     .top-links {
-      margin:clamp(14px, 2.5vw, 24px) 0 clamp(26px, 4vw, 40px);
+      margin:clamp(28px, min(5vw, 5vh), 64px) 0 clamp(44px, min(7vw, 7vh), 88px);
       display:flex;
       flex-direction:column;
-      gap:clamp(9px, min(1.4vw, 1.5vh), 13px);
+      gap:clamp(11px, min(1.6vw, 1.8vh), 16px);
     }
 
     /* BIOGRAFIA E VISIONE */
     .intro {
       font-size:clamp(10px, min(1.55vw, 1.8vh), 14px);
-      line-height:1.4;
+      line-height:1.45;
       text-align:justify;
       color:var(--muted);
-      margin:0 0 clamp(18px, min(3vw, 3vh), 30px);
+      margin:0 0 clamp(48px, min(7.5vw, 7.5vh), 96px);
     }
-    .intro p { margin:0 0 clamp(12px, min(2vw, 2vh), 18px); }
+    .intro p { margin:0 0 clamp(14px, min(2.2vw, 2.2vh), 22px); }
 
     .story {
-      margin:clamp(24px, min(4vw, 4vh), 44px) 0 clamp(18px, min(3vw, 3vh), 28px);
+      margin:clamp(48px, min(7.5vw, 7.5vh), 96px) 0 clamp(44px, min(7vw, 7vh), 88px);
     }
     .story p {
       font-size:clamp(10px, min(1.55vw, 1.8vh), 14px);
-      line-height:1.4;
+      line-height:1.45;
       text-align:justify;
-      margin:0 0 clamp(12px, min(2vw, 2vh), 18px);
+      margin:0 0 clamp(14px, min(2.2vw, 2.2vh), 22px);
       color:var(--muted);
     }
 
     /* CONTATTI DIRETTI IN BASSO (WhatsApp & Email) */
     .links {
-      margin:clamp(55px, min(24vw, 18vh), 240px) 0 0;
+      margin:clamp(85px, min(28vw, 22vh), 290px) 0 clamp(36px, min(6vw, 6vh), 72px);
       display:flex;
       flex-direction:column;
-      gap:clamp(9px, min(1.4vw, 1.5vh), 13px);
+      gap:clamp(11px, min(1.6vw, 1.8vh), 16px);
     }
     .link-row {
       display:flex;
@@ -305,7 +306,7 @@
       position:relative;
       left:50%;
       width:100vw;
-      margin:28px 0 30px;
+      margin:32px 0 36px;
       transform:translateX(-50%);
       overflow:hidden;
       white-space:nowrap;
@@ -327,23 +328,23 @@
     @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
 
     /* DOWNLOAD */
-    .downloads { margin-top:clamp(24px, min(4vw, 4vh), 42px); padding:clamp(8px, 1.2vw, 10px) 0; }
-    .downloads-head { display:flex; align-items:flex-start; gap:clamp(12px, min(5vw, 4vh), 58px); margin-bottom:clamp(12px, 2vh, 18px); }
+    .downloads { margin-top:clamp(44px, min(7vw, 7vh), 88px); padding:clamp(12px, 1.8vw, 18px) 0; }
+    .downloads-head { display:flex; align-items:flex-start; gap:clamp(14px, min(5vw, 4vh), 58px); margin-bottom:clamp(16px, 2.5vh, 24px); }
     .downloads h2 { flex:0 0 auto; font-size:clamp(11px, min(1.4vw, 1.6vh), 13px); font-weight:500; letter-spacing:.3em; margin:0; }
     .download-description {
       max-width:620px;
       margin:0;
       color:var(--muted);
       font-size:clamp(10px, min(1.55vw, 1.8vh), 14px);
-      line-height:1.4;
+      line-height:1.45;
       letter-spacing:.19em;
     }
-    .download-list { display:flex; flex-direction:column; gap:clamp(9px, 1.5vh, 12px); }
+    .download-list { display:flex; flex-direction:column; gap:clamp(11px, 1.8vh, 16px); }
     .download-list a { color:white; text-decoration:none; font-size:clamp(10px, min(1.3vw, 1.5vh), 12px); overflow-wrap:anywhere; }
     .download-list a:hover { text-decoration:underline; }
 
     .section-title {
-      margin:0 0 clamp(12px, min(2vw, 2vh), 20px);
+      margin:0 0 clamp(14px, min(2.4vw, 2.4vh), 24px);
       color:var(--white);
       font-size:clamp(11px, min(1.6vw, 1.8vh), 15px);
       line-height:1.25;
@@ -351,15 +352,15 @@
       letter-spacing:.3em;
       text-transform:uppercase;
     }
-    .extra-sections { display:flex; flex-direction:column; gap:clamp(30px, min(5vw, 5vh), 64px); margin-top:clamp(28px, min(4vw, 4vh), 48px); }
-    .extra-text-section { margin:0; color:var(--muted); font-size:clamp(10px, min(1.55vw, 1.8vh), 14px); line-height:1.4; text-align:justify; }
-    .extra-text-section p { margin:0 0 1em; }
+    .extra-sections { display:flex; flex-direction:column; gap:clamp(48px, min(7.5vw, 7.5vh), 96px); margin-top:clamp(44px, min(7vw, 7vh), 84px); }
+    .extra-text-section { margin:0; color:var(--muted); font-size:clamp(10px, min(1.55vw, 1.8vh), 14px); line-height:1.45; text-align:justify; }
+    .extra-text-section p { margin:0 0 1.1em; }
 
     /* GALLERY TRA BIOGRAFIA E VISIONE */
     .gallery-strip {
       width:100vw; position:relative; left:50%; transform:translateX(-50%);
       overflow:hidden;
-      margin:clamp(32px, min(5vw, 6vh), 64px) 0;
+      margin:clamp(54px, min(8vw, 8.5vh), 104px) 0;
       height:clamp(105px, min(19vw, 25vh), 250px);
     }
     .gallery-track {
@@ -385,8 +386,8 @@
       position:relative;
       left:50%;
       transform:translateX(-50%);
-      margin-top:auto;
-      padding:clamp(16px, min(2.5vw, 3vh), 28px) 12px;
+      margin-top:clamp(48px, min(7vw, 7vh), 88px);
+      padding:clamp(18px, min(2.8vw, 3.2vh), 32px) 12px;
       font-size:clamp(8px, min(1vw, 1.2vh), 10px);
       line-height:1.5;
       color:rgba(255,255,255,.55);
@@ -399,19 +400,19 @@
     @media (max-width:560px) {
       .site { padding-left:clamp(16px, 5.5vw, 22px); padding-right:clamp(16px, 5.5vw, 22px); }
       header {
-        min-height:clamp(175px, 48vw, 235px);
+        min-height:clamp(195px, 52vw, 255px);
         gap:12px;
       }
       .hero-left { max-width:100%; }
       .hero-right { padding-right:0; }
-      .links { margin-top:clamp(60px, 22vw, 135px); }
+      .links { margin-top:clamp(75px, 25vw, 160px); }
       .link-row { gap:10px; }
       .downloads-head { gap:14px; flex-wrap:wrap; }
       .download-description { flex-basis:100%; }
     }
     @media (max-height:520px) and (orientation:landscape) {
-      header { min-height:clamp(120px, 32vh, 210px); }
-      .links { margin-top:clamp(35px, 10vh, 100px); }
+      header { min-height:clamp(140px, 34vh, 220px); }
+      .links { margin-top:clamp(45px, 12vh, 120px); }
     }
     @media (max-width:767px) {
       .ticker span {
@@ -475,14 +476,15 @@
       <div class="ticker-track" id="tickerTrack"></div>
     </div>
 
-    <!-- 2. HEADER: SPAZIO CITAZIONE/NOTIZIA A SINISTRA + LOGO A DESTRA -->
+    <!-- 2. HEADER: LOGO SOPRA IN EVIDENZA A SINISTRA -->
     <header>
-      <div class="hero-left" id="spotlightBox" aria-label="In evidenza"></div>
-      <div class="hero-right">
-        <img class="brand-logo" src="assets/logo.png" alt="Logo ZEDJAY — Gianmarco Tomei Beatmaker e Music Producer"
+      <div class="hero-left" id="spotlightSlot" aria-label="Logo e In evidenza">
+        <img class="brand-logo" id="brandLogo" src="assets/logo.png" alt="Logo ZEDJAY — Gianmarco Tomei Beatmaker e Music Producer"
              onerror="this.hidden=true;document.getElementById('brandFallback').hidden=false">
         <h1 class="brand-fallback" id="brandFallback" hidden>ZEDJAY</h1>
+        <div id="spotlightBox" style="width:100%"></div>
       </div>
+      <div class="hero-right"></div>
     </header>
 
     <!-- 3. LINK SOCIAL E PROGETTI (sopra la biografia) -->
@@ -535,7 +537,7 @@
         "VIENI A TROVARMI NELLA TANA CHE MAGARI CUCINIAMO UN PIATTO FORTE"
       ],
 
-      // SPAZIO SPECULARE AL LOGO (in alto a sinistra):
+      // SPAZIO IN EVIDENZA (sotto il logo a sinistra):
       // Imposta enabled: false se vuoi nasconderlo.
       // Puoi usare righe formattate (anche con <strong>, <em>, <br>), un link, un'immagine o un link YouTube.
       // Nota: se inserisci sia image che youtubeUrl, verrà mostrato il video YouTube.
@@ -549,7 +551,7 @@
         linkLabel: "", // es. "ASCOLTA ORA →" (lascia "" se non serve)
         linkUrl: "",   // es. "https://soundcloud.com/zedjaybeatz"
         image: "",     // es. "assets/news-cover.jpg" (lascia "" se non serve)
-        youtubeUrl: "https://youtu.be/GOAl2Pr5cAc?si=UsIoSeEwznjUPwqS" // es. "https://www.youtube.com/watch?v=INSERISCI_ID" oppure "https://youtu.be/INSERISCI_ID"
+        youtubeUrl: "https://youtu.be/GOAl2Pr5cAc?si=UsIoSeEwznjUPwqS"
       },
 
       // BIOGRAFIA: ogni elemento dell'elenco è un paragrafo.
