@@ -295,9 +295,53 @@
       }
     }
     @media (prefers-reduced-motion:reduce) { .ticker-track { animation:none; } }
+
+    /* Overlay iniziale opacizzato con scritta ENTRA */
+    #enter-overlay {
+      position:fixed;
+      inset:0;
+      z-index:99999;
+      background:rgba(5,5,5,.88);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:opacity .8s ease, visibility .8s ease;
+    }
+    #enter-overlay.hidden {
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+    }
+    #enter-btn {
+      background:transparent;
+      border:0;
+      color:rgba(245,245,245,.82);
+      font-family:Arial, Helvetica, sans-serif;
+      font-size:10px;
+      font-weight:400;
+      letter-spacing:.45em;
+      text-transform:uppercase;
+      cursor:pointer;
+      padding:20px 28px;
+      transition:color .3s ease, letter-spacing .3s ease;
+    }
+    #enter-btn:hover {
+      color:#ffffff;
+      letter-spacing:.58em;
+    }
   </style>
 </head>
 <body>
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/soundtrack.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="enter-overlay">
+    <button id="enter-btn" type="button">ENTRA</button>
+  </div>
+
   <div class="backdrop" aria-hidden="true"></div>
   <main class="site">
     <div class="ticker" aria-label="News">
@@ -577,6 +621,17 @@
       extraSectionsContainer.appendChild(article);
     });
     document.querySelector("footer").textContent = SITE_CONTENT.footer;
+
+    // Gestione overlay ENTRA e colonna sonora di sottofondo
+    const enterOverlay = document.getElementById("enter-overlay");
+    const enterBtn = document.getElementById("enter-btn");
+    const bgMusic = document.getElementById("bg-music");
+    bgMusic.volume = 0.22;
+
+    enterBtn.addEventListener("click", () => {
+      bgMusic.play().catch(() => {});
+      enterOverlay.classList.add("hidden");
+    });
   </script>
 </body>
 </html>
