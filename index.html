@@ -814,11 +814,11 @@
       const list = document.createElement("div");
       list.className = "calendar-list";
 
-      const detailLine = document.createElement("div");
-      detailLine.className = "calendar-detail";
+
+
 
       box.appendChild(list);
-      box.appendChild(detailLine);
+
       container.appendChild(box);
 
       function buildRowElement(ev, isNext) {
@@ -846,7 +846,7 @@
       function renderEvents(events, status) {
         list.replaceChildren();
         if (!events.length) {
-          detailLine.textContent = status;
+
           return;
         }
 
@@ -863,7 +863,7 @@
           list.appendChild(buildRowElement(ev, isNext));
         });
 
-        detailLine.textContent = events[nextIdx].detail || "";
+
       }
 
       async function refreshCalendar() {
