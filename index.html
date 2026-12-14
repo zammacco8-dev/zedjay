@@ -149,16 +149,16 @@
       padding:clamp(24px, min(7vw, 6vh), 68px) clamp(22px,6vw,58px) 0;
     }
 
-    /* HEADER: Logo sopra a IN EVIDENZA a sinistra */
+    /* HEADER: Due colonne speculari di pari larghezza e altezza */
     header {
       min-height:clamp(210px, min(40vw, 42vh), 410px);
       display:grid;
-      grid-template-columns:minmax(0, 1fr) auto;
-      align-items:end;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      align-items:stretch;
       gap:clamp(16px, 3vw, 36px);
       padding-bottom:clamp(18px, min(3vw, 3.5vh), 32px);
     }
-    .hero-left {
+    .hero-col {
       display:flex;
       flex-direction:column;
       justify-content:flex-end;
@@ -166,18 +166,21 @@
       gap:clamp(10px, 1.8vw, 16px);
       width:100%;
       max-width:clamp(170px, min(36vw, 35vh), 320px);
-      justify-self:start;
       text-align:left;
     }
+    .hero-left {
+      justify-self:start;
+    }
     .hero-right {
-      display:flex;
-      flex-direction:column;
-      align-items:flex-end;
-      justify-content:flex-end;
       justify-self:end;
       padding-right:clamp(4px, 2vw, 28px);
     }
-    .brand-logo { display:block; width:clamp(100px, min(27vw, 25vh), 170px); height:auto; object-fit:contain; margin:0; }
+    .hero-spacer {
+      display:block;
+      width:100%;
+      flex:0 0 auto;
+    }
+    .brand-logo { display:block; width:clamp(100px, min(27vw, 25vh), 170px); height:auto; object-fit:contain; margin:0; flex:0 0 auto; }
     .brand-fallback { font-size:clamp(30px, min(8vw, 7vh), 52px); font-weight:1000; font-style:italic; letter-spacing:-.08em; transform:skew(-10deg); margin:0; line-height:1; }
 
     /* Contenitore Spotlight / Citazione / Media */
@@ -239,6 +242,74 @@
       width:100%;
       height:100%;
       border:0;
+    }
+
+    /* SEZIONE CALENDARIO SPECULARE (stessa larghezza/altezza, nessuna scrollbar, senza divisori) */
+    .calendar-box {
+      width:100%;
+      border-left:1px solid rgba(255,255,255,.35);
+      padding-left:clamp(10px, 1.5vw, 16px);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:8px;
+      overflow:hidden;
+    }
+    .calendar-list {
+      display:flex;
+      flex-direction:column;
+      gap:clamp(5px, .85vw, 8px);
+      overflow:hidden;
+    }
+    .cal-item {
+      display:flex;
+      flex-direction:row;
+      align-items:baseline;
+      gap:clamp(6px, .9vw, 10px);
+      line-height:1.35;
+      letter-spacing:.14em;
+    }
+    .cal-day {
+      flex:0 0 auto;
+      font-size:clamp(8.5px, 1.05vw, 10.5px);
+      text-transform:uppercase;
+      color:rgba(255,255,255,.72);
+    }
+    .cal-date {
+      flex:0 0 auto;
+      font-size:clamp(9.5px, 1.25vw, 12px);
+      font-weight:700;
+      color:var(--white);
+    }
+    .cal-note {
+      flex:1 1 auto;
+      min-width:0;
+      font-size:clamp(9px, 1.15vw, 11px);
+      color:var(--muted);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .cal-item.is-next .cal-day {
+      color:rgba(255,255,255,.95);
+    }
+    .cal-item.is-next .cal-date {
+      font-size:clamp(10px, 1.35vw, 13px);
+      color:#ffffff;
+    }
+    .cal-item.is-next .cal-note {
+      color:#ffffff;
+      font-weight:700;
+    }
+    .calendar-detail {
+      min-height:1.4em;
+      font-size:clamp(8.5px, 1.1vw, 10.5px);
+      line-height:1.38;
+      letter-spacing:.12em;
+      color:rgba(255,255,255,.62);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
     }
 
     /* LINK SOCIAL IN ALTO (sopra Biografia) */
@@ -400,11 +471,13 @@
     @media (max-width:560px) {
       .site { padding-left:clamp(16px, 5.5vw, 22px); padding-right:clamp(16px, 5.5vw, 22px); }
       header {
-        min-height:clamp(195px, 52vw, 255px);
-        gap:12px;
+        grid-template-columns:1fr;
+        min-height:auto;
+        gap:24px;
       }
-      .hero-left { max-width:100%; }
-      .hero-right { padding-right:0; }
+      .hero-left,
+      .hero-right { max-width:100%; justify-self:stretch; padding-right:0; }
+      .hero-spacer { display:none !important; }
       .links { margin-top:clamp(75px, 25vw, 160px); }
       .link-row { gap:10px; }
       .downloads-head { gap:14px; flex-wrap:wrap; }
@@ -476,15 +549,19 @@
       <div class="ticker-track" id="tickerTrack"></div>
     </div>
 
-    <!-- 2. HEADER: LOGO SOPRA IN EVIDENZA A SINISTRA -->
+    <!-- 2. HEADER: LOGO + IN EVIDENZA A SINISTRA, CALENDARIO SPECULARE A DESTRA -->
     <header>
-      <div class="hero-left" id="spotlightSlot" aria-label="Logo e In evidenza">
+      <div class="hero-col hero-left" id="spotlightSlot" aria-label="Logo e In evidenza">
         <img class="brand-logo" id="brandLogo" src="assets/logo.png" alt="Logo ZEDJAY — Gianmarco Tomei Beatmaker e Music Producer"
              onerror="this.hidden=true;document.getElementById('brandFallback').hidden=false">
         <h1 class="brand-fallback" id="brandFallback" hidden>ZEDJAY</h1>
         <div id="spotlightBox" style="width:100%"></div>
       </div>
-      <div class="hero-right"></div>
+
+      <div class="hero-col hero-right" id="calendarSlot" aria-label="Calendario">
+        <div class="hero-spacer" id="calendarSpacer" aria-hidden="true"></div>
+        <div id="calendarBox" style="width:100%"></div>
+      </div>
     </header>
 
     <!-- 3. LINK SOCIAL E PROGETTI (sopra la biografia) -->
@@ -538,9 +615,6 @@
       ],
 
       // SPAZIO IN EVIDENZA (sotto il logo a sinistra):
-      // Imposta enabled: false se vuoi nasconderlo.
-      // Puoi usare righe formattate (anche con <strong>, <em>, <br>), un link, un'immagine o un link YouTube.
-      // Nota: se inserisci sia image che youtubeUrl, verrà mostrato il video YouTube.
       spotlight: {
         enabled: true,
         kicker: "IN EVIDENZA",
@@ -548,10 +622,22 @@
           "“Zedjay, ma un cazzo di cambio lo vuoi fare o no</strong> ogni tanto. Il beat è molto molto bello, e la scelta del sample è perfetta”",
           "<em>— Big Fish, Ep.10 La Bodega</em>"
         ],
-        linkLabel: "", // es. "ASCOLTA ORA →" (lascia "" se non serve)
-        linkUrl: "",   // es. "https://soundcloud.com/zedjaybeatz"
-        image: "",     // es. "assets/news-cover.jpg" (lascia "" se non serve)
+        linkLabel: "",
+        linkUrl: "",
+        image: "",
         youtubeUrl: "https://youtu.be/GOAl2Pr5cAc?si=UsIoSeEwznjUPwqS"
+      },
+
+      // CALENDARIO GOOGLE (colonna speculare a destra):
+      // Inserisci qui sotto il tuo CALENDAR_ID e la tua API_KEY.
+      calendar: {
+        enabled: true,
+        kicker: "CALENDARIO",
+        CALENDAR_ID: "zammacco8@gmail.com",
+        API_KEY: "AIzaSyCv1DGfHz_63ZgliKl2i8nbvTbzccv7Ijc",
+        maxResults: 250,
+        refreshIntervalMs: 300000,
+        fallbackEvents: []
       },
 
       // BIOGRAFIA: ogni elemento dell'elenco è un paragrafo.
@@ -577,7 +663,6 @@
       },
 
       // LINK: i link normali vanno sopra la Biografia.
-      // Quelli con group: "contact" (WhatsApp ed Email) restano nella loro posizione in basso.
       links: [
         { label: "facebook.com/gianmarcozedjay/", url: "https://www.facebook.com/gianmarcozedjay/", icon: "facebook" },
         { label: "youtube.com/zamakazedjay", url: "https://www.youtube.com/@zamakazedjay", icon: "youtube" },
@@ -607,9 +692,7 @@
       ],
 
       // ALTRE SEZIONI: duplica un blocco { title, paragraphs } per aggiungerne quante vuoi.
-      extraSections: [
-        // { title: "PROGETTI", paragraphs: ["Primo paragrafo.", "Secondo paragrafo."] }
-      ],
+      extraSections: [],
 
       footer: "© ZEDJAY 2026 · ALL RIGHTS RESERVED"
     };
@@ -693,6 +776,176 @@
       container.appendChild(box);
     }
     renderSpotlight();
+
+    function normalizeCalendarEvents(rawItems) {
+      return (rawItems || [])
+        .map(ev => {
+          const rawStart = ev.start?.dateTime || ev.start?.date || ev.start;
+          const dateObj = rawStart ? new Date(rawStart) : null;
+          if (!dateObj || Number.isNaN(dateObj.getTime())) return null;
+          const hasTime = Boolean(ev.start?.dateTime || (typeof ev.start === "string" && ev.start.includes("T")));
+          const dayLabel = dateObj.toLocaleDateString("it-IT", { weekday: "short" }).replace(".", "");
+          const dateLabel = dateObj.toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "2-digit" });
+          const timeLabel = hasTime
+            ? dateObj.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })
+            : "Tutto il giorno";
+          const cleanDesc = (ev.description || "").replace(/\s+/g, " ").trim();
+          return {
+            ts: dateObj.getTime(),
+            day: dayLabel,
+            date: dateLabel,
+            time: timeLabel,
+            note: (ev.summary || "Evento").trim(),
+            detail: cleanDesc ? `${timeLabel} · ${cleanDesc}` : timeLabel
+          };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.ts - b.ts);
+    }
+
+    async function fetchGoogleCalendarEvents(cfg) {
+      const hasId = cfg.CALENDAR_ID && !cfg.CALENDAR_ID.startsWith("INSERISCI_QUI");
+      const hasKey = cfg.API_KEY && !cfg.API_KEY.startsWith("INSERISCI_QUI");
+      if (!hasId || !hasKey) return normalizeCalendarEvents(cfg.fallbackEvents || []);
+
+      const url = new URL(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(cfg.CALENDAR_ID)}/events`);
+      url.searchParams.set("key", cfg.API_KEY);
+      url.searchParams.set("singleEvents", "true");
+      url.searchParams.set("orderBy", "startTime");
+      url.searchParams.set("maxResults", String(cfg.maxResults || 250));
+
+      try {
+        const res = await fetch(url.toString(), { cache: "no-store" });
+        if (!res.ok) throw new Error("Calendar fetch failed");
+        const data = await res.json();
+        return normalizeCalendarEvents(data.items || []);
+      } catch {
+        return normalizeCalendarEvents(cfg.fallbackEvents || []);
+      }
+    }
+
+    function initCalendar() {
+      const container = document.getElementById("calendarBox");
+      const spotlightSlot = document.getElementById("spotlightSlot");
+      const calendarSpacer = document.getElementById("calendarSpacer");
+      const cfg = SITE_CONTENT.calendar;
+      container.replaceChildren();
+      if (!cfg || !cfg.enabled) return;
+
+      const box = document.createElement("div");
+      box.className = "calendar-box";
+
+      if (cfg.kicker) {
+        const kicker = document.createElement("div");
+        kicker.className = "spotlight-kicker";
+        kicker.textContent = cfg.kicker;
+        box.appendChild(kicker);
+      }
+
+      const list = document.createElement("div");
+      list.className = "calendar-list";
+
+      const detailLine = document.createElement("div");
+      detailLine.className = "calendar-detail";
+
+      box.appendChild(list);
+      box.appendChild(detailLine);
+      container.appendChild(box);
+
+      let currentEvents = [];
+
+      function buildRowElement(ev, isNext) {
+        const row = document.createElement("div");
+        row.className = isNext ? "cal-item is-next" : "cal-item";
+
+        const daySpan = document.createElement("span");
+        daySpan.className = "cal-day";
+        daySpan.textContent = ev.day;
+
+        const dateSpan = document.createElement("span");
+        dateSpan.className = "cal-date";
+        dateSpan.textContent = ev.date;
+
+        const noteSpan = document.createElement("span");
+        noteSpan.className = "cal-note";
+        noteSpan.textContent = ev.note;
+
+        row.appendChild(daySpan);
+        row.appendChild(dateSpan);
+        row.appendChild(noteSpan);
+        return row;
+      }
+
+      function syncHeightAndPastEvents() {
+        if (window.innerWidth > 560) {
+          const leftSpotlightBox = spotlightSlot.querySelector(".spotlight-box");
+          const leftLogo = spotlightSlot.querySelector(".brand-logo:not([hidden]), .brand-fallback:not([hidden])");
+          const slotRect = spotlightSlot.getBoundingClientRect();
+          const boxRect = leftSpotlightBox ? leftSpotlightBox.getBoundingClientRect() : null;
+          const logoRect = leftLogo ? leftLogo.getBoundingClientRect() : null;
+          const spacerHeight = logoRect ? Math.max(0, Math.round(logoRect.height + 10)) : 0;
+          calendarSpacer.style.height = `${spacerHeight}px`;
+
+          const targetBoxHeight = boxRect && boxRect.height > 0
+            ? Math.round(boxRect.height)
+            : Math.max(120, Math.round(slotRect.height - spacerHeight));
+          box.style.minHeight = `${targetBoxHeight}px`;
+          box.style.maxHeight = `${targetBoxHeight}px`;
+        } else {
+          calendarSpacer.style.height = "0px";
+          box.style.minHeight = "";
+          box.style.maxHeight = "";
+        }
+
+        list.replaceChildren();
+        if (!currentEvents.length) {
+          detailLine.textContent = "";
+          return;
+        }
+
+        const now = Date.now();
+        let nextIdx = currentEvents.findIndex(ev => ev.ts >= now);
+        if (nextIdx === -1) nextIdx = currentEvents.length - 1;
+
+        const nextEvent = currentEvents[nextIdx];
+        const pastEvents = currentEvents.slice(0, nextIdx).reverse();
+
+        const nextRow = buildRowElement(nextEvent, true);
+        list.appendChild(nextRow);
+        detailLine.textContent = nextEvent.detail || "";
+
+        const availableListHeight = Math.max(0, box.clientHeight - (cfg.kicker ? 24 : 0) - detailLine.offsetHeight - 16);
+
+        const includedRows = [nextRow];
+        for (const pastEv of pastEvents) {
+          const candidateRow = buildRowElement(pastEv, false);
+          list.insertBefore(candidateRow, includedRows[0]);
+          includedRows.unshift(candidateRow);
+          if (list.scrollHeight > availableListHeight && includedRows.length > 1) {
+            list.removeChild(candidateRow);
+            includedRows.shift();
+            break;
+          }
+        }
+      }
+
+      async function refreshCalendar() {
+        currentEvents = await fetchGoogleCalendarEvents(cfg);
+        syncHeightAndPastEvents();
+      }
+
+      refreshCalendar();
+      if (cfg.refreshIntervalMs && cfg.refreshIntervalMs > 0) {
+        setInterval(refreshCalendar, cfg.refreshIntervalMs);
+      }
+
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(() => syncHeightAndPastEvents());
+        ro.observe(spotlightSlot);
+      }
+      window.addEventListener("resize", syncHeightAndPastEvents);
+    }
+    initCalendar();
 
     function renderTextSection(container, data) {
       container.replaceChildren();
