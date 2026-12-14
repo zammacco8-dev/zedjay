@@ -247,8 +247,6 @@
     .spotlight-video {
       position:relative;
       width:100%;
-      max-width:100%;
-      max-height:clamp(95px, min(18vw, 21vh), 175px);
       aspect-ratio:16 / 9;
       background:#000;
       border:1px solid rgba(255,255,255,.22);
@@ -622,7 +620,7 @@
         kicker: "IN EVIDENZA",
         lines: [
           "“Zedjay, ma un cazzo di cambio lo vuoi fare o no ogni tanto. Il beat è molto molto bello, e la scelta del sample è perfetta”",
-          "<em>— Big Fish, Ep.10 La Bodega</em>"
+          "— Big Fish, Ep.10 La Bodega"
         ],
         linkLabel: "",
         linkUrl: "",
@@ -733,7 +731,7 @@
         iframe.title = "Video in evidenza ZEDJAY";
         iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
         iframe.allowFullscreen = true;
-        iframe.loading = "lazy";
+        iframe.loading = "eager";
         videoWrap.appendChild(iframe);
         box.appendChild(videoWrap);
       } else if (data.image) {
@@ -749,7 +747,7 @@
         textWrap.className = "spotlight-text";
         data.lines.forEach(line => {
           const p = document.createElement("p");
-          p.textContent = line.replace(/<[^>]*>/g, "");
+          p.textContent = line;
           textWrap.appendChild(p);
         });
         box.appendChild(textWrap);
@@ -951,10 +949,18 @@
       }
 
       if (typeof ResizeObserver !== "undefined") {
+        const leftSpotlightBox = document.getElementById("spotlightPanelBox");
         const ro = new ResizeObserver(() => syncSpecularityAndEvents());
         ro.observe(spotlightSlot);
+        if (leftSpotlightBox) ro.observe(leftSpotlightBox);
       }
       window.addEventListener("resize", syncSpecularityAndEvents);
+
+      const brandLogoEl = document.getElementById("brandLogo");
+      if (brandLogoEl) {
+        brandLogoEl.addEventListener("load", syncSpecularityAndEvents);
+        brandLogoEl.addEventListener("error", syncSpecularityAndEvents);
+      }
     }
     initCalendar();
 
@@ -1101,4 +1107,3 @@
   </script>
 </body>
 </html>
-```[cite: 16]
