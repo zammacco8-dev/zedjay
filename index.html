@@ -186,6 +186,14 @@
       .links { margin-top:clamp(35px, 10vh, 100px); }
       .contact-gap { height:clamp(20px, 5vh, 42px); }
     }
+    /* La ticker resta proporzionata anche sui display stretti. */
+    @media (max-width:560px) {
+      .ticker span {
+        font-size:clamp(8px, 2.5vw, 10px);
+        letter-spacing:.12em;
+        padding-right:30px;
+      }
+    }
     @media (prefers-reduced-motion:reduce) { .ticker-track { animation:none; } }
   </style>
 </head>
