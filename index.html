@@ -163,7 +163,7 @@
       align-items:flex-start;
       gap:clamp(10px, min(1.8vw, 2vh), 16px);
       width:100%;
-      max-width:clamp(170px, min(36vw, 44vh), 340px);
+      max-width:clamp(170px, min(34vw, 40vh), 300px);
       text-align:left;
     }
     .hero-left {
@@ -238,7 +238,7 @@
     .spotlight-image {
       display:block;
       width:100%;
-      max-height:clamp(95px, min(17vw, 20vh), 165px);
+      max-height:165px;
       object-fit:cover;
       border:1px solid rgba(255,255,255,.18);
     }
@@ -247,15 +247,17 @@
       flex:0 0 auto;
       width:100%;
       max-width:100%;
-      max-height:min(22vw, 24vh, 190px);
+      height:auto;
       aspect-ratio:16 / 9;
+      max-height:170px;
       background:#000;
       border:1px solid rgba(255,255,255,.22);
       overflow:hidden;
     }
     .spotlight-video iframe {
       position:absolute;
-      inset:0;
+      top:0;
+      left:0;
       width:100%;
       height:100%;
       max-width:100%;
@@ -481,7 +483,7 @@
       .hero-left,
       .hero-right { max-width:100%; justify-self:stretch; padding-right:0; }
       .hero-spacer { display:none !important; }
-      .spotlight-video { max-height:none; }
+      .spotlight-video { max-height:200px; }
       .links { margin-top:clamp(75px, 25vw, 160px); }
       .link-row { gap:10px; }
       .downloads-head { gap:14px; flex-wrap:wrap; }
@@ -934,9 +936,11 @@
 
       if (typeof ResizeObserver !== "undefined") {
         const leftSpotlightBox = document.getElementById("spotlightPanelBox");
+        const videoWrap = spotlightSlot.querySelector(".spotlight-video");
         const ro = new ResizeObserver(() => syncSpecularityAndEvents());
         ro.observe(spotlightSlot);
         if (leftSpotlightBox) ro.observe(leftSpotlightBox);
+        if (videoWrap) ro.observe(videoWrap);
       }
       window.addEventListener("resize", syncSpecularityAndEvents);
 
