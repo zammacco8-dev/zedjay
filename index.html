@@ -215,44 +215,16 @@
     .spotlight-controls {
       display:flex;
       align-items:center;
-      justify-content:space-between;
-      gap:12px;
+      justify-content:center;
+      width:100%;
       margin-top:10px;
-    }
-    .spotlight-arrows {
-      display:flex;
-      align-items:center;
-      gap:8px;
-    }
-    .spotlight-arrow {
-      display:grid;
-      place-items:center;
-      width:27px;
-      height:27px;
-      padding:0;
-      color:var(--white);
-      background:transparent;
-      border:1px solid rgba(255,255,255,.35);
-      border-radius:50%;
-      font:inherit;
-      font-size:15px;
-      line-height:1;
-      cursor:pointer;
-      transition:background .2s ease, border-color .2s ease, opacity .2s ease;
-    }
-    .spotlight-arrow:hover {
-      background:rgba(255,255,255,.12);
-      border-color:rgba(255,255,255,.75);
-    }
-    .spotlight-arrow:disabled {
-      opacity:.3;
-      cursor:default;
     }
     .spotlight-pagination {
       display:flex;
       align-items:center;
-      justify-content:flex-end;
-      gap:6px;
+      justify-content:center;
+      gap:7px;
+      width:100%;
     }
     .spotlight-dot {
       width:6px;
@@ -267,13 +239,6 @@
     .spotlight-dot[aria-current="true"] {
       background:#fff;
       transform:scale(1.35);
-    }
-    .spotlight-counter {
-      margin-left:5px;
-      color:rgba(255,255,255,.55);
-      font-size:9px;
-      letter-spacing:.12em;
-      white-space:nowrap;
     }
 
     .panel-box {
@@ -292,8 +257,9 @@
     }
     .spotlight-text {
       font-size:clamp(9.5px, min(1.4vw, 1.6vh), 13px);
-      line-height:1.45;
-      letter-spacing:.14em;
+      line-height:1.5;
+      letter-spacing:.12em;
+      text-align:justify;
       color:var(--muted);
     }
     .spotlight-text p { margin:0 0 clamp(4px, .8vh, 6px); }
@@ -494,8 +460,9 @@
       margin:0;
       color:var(--muted);
       font-size:clamp(10px, min(1.55vw, 1.8vh), 14px);
-      line-height:1.45;
-      letter-spacing:.19em;
+      line-height:1.5;
+      letter-spacing:.14em;
+      text-align:justify;
     }
     .download-list { display:flex; flex-direction:column; gap:clamp(11px, 1.8vh, 16px); }
     .download-list a { color:white; text-decoration:none; font-size:clamp(10px, min(1.3vw, 1.5vh), 12px); overflow-wrap:anywhere; }
@@ -625,13 +592,13 @@
   <div class="backdrop" aria-hidden="true"></div>
   <main class="site">
     <!-- 1. STRISCIA SCORREVOLE IN ALTO -->
-    <div class="ticker" aria-label="News">
+    <div class="ticker" aria-label="Notizie e aggiornamenti">
       <div class="ticker-track" id="tickerTrack"></div>
     </div>
 
     <!-- 2. HEADER: LOGO + IN EVIDENZA + CALENDARIO IMPILATI E ADATTIVI -->
     <header>
-      <img class="brand-logo" id="brandLogo" src="assets/logo.png" alt="Logo ZEDJAY — Gianmarco Tomei Beatmaker e Music Producer"
+      <img class="brand-logo" id="brandLogo" src="assets/logo.png" alt="Logo ufficiale ZEDJAY"
            onerror="this.hidden=true;document.getElementById('brandFallback').hidden=false">
       <h1 class="brand-fallback" id="brandFallback" hidden>ZEDJAY</h1>
 
@@ -642,13 +609,13 @@
     </header>
 
     <!-- 3. LINK SOCIAL E PROGETTI (sopra la biografia) -->
-    <nav class="top-links" id="topLinks" aria-label="Social e Progetti"></nav>
+    <nav class="top-links" id="topLinks" aria-label="Social e progetti"></nav>
 
     <!-- 4. BIOGRAFIA -->
     <section class="intro text-section" id="bioSection" aria-label="Biografia"></section>
 
     <!-- 5. GALLERIA SCORREVOLE (tra Biografia e Visione) -->
-    <section class="gallery-strip" id="gallerySection" aria-label="Gallery immagini">
+    <section class="gallery-strip" id="gallerySection" aria-label="Galleria fotografica">
       <div class="gallery-track" id="galleryTrack"></div>
     </section>
 
@@ -659,9 +626,9 @@
     <nav class="links" id="contactLinks" aria-label="Contatti diretti"></nav>
 
     <!-- 8. DOWNLOAD -->
-    <section class="downloads" aria-label="Download">
+    <section class="downloads" aria-label="File e risorse da scaricare">
       <div class="downloads-head">
-        <h2 id="downloadsTitle">DOWNLOAD</h2>
+        <h2 id="downloadsTitle">RISORSE</h2>
         <p class="download-description" id="downloadDescription"></p>
       </div>
       <div class="download-list" id="downloadList"></div>
@@ -669,22 +636,22 @@
 
     <div class="extra-sections" id="extraSections"></div>
 
-    <footer>© ZEDJAY 2026 · ALL RIGHTS RESERVED</footer>
+    <footer>© ZEDJAY 2026 · TUTTI I DIRITTI RISERVATI</footer>
   </main>
 
   <script>
     const SITE_CONTENT = {
       news: [
-        "PRESTO FUORI NUOVA MUSICA",
-        "TORNANO I NATIVITY IN BLACK, UN OMAGGIO AD OZZY E AI BLACK SABBATH",
-        "GUARDA SU YOUTUBE IL X EP. DE LA BODEGA DI BIG FISH, CI SONO ANCHE IO",
-        "SUL MIO CANALE YOUTUBE TROVI TUTTI GLI EPISODI DI OUT TAPE PODCAST, SUBCULTURA PROVINCIALE",
-        "IN ARRIVO AWESOME BEATS VOL.2",
-        "CRATE DIGGING: IL PIATTO PIU PRELIBATO DELL'HIP HOP",
-        "SEGUI CAFFEINA&PLUGINS, IL MIO FORMAT DI APPROFONDIMENTO TECNICO IN COLLABORAZIONE CON NATIVE INSTRUMENT",
-        "SU INSTAGRAM PRESTO ANNUNCI MERAVIGLIOSI",
-        "ASCOLTA AWESOME BEATS VOL.1 DAL LINK SOTTO",
-        "VIENI A TROVARMI NELLA TANA E CUCINIAMO INSIEME UN PIATTO ORIGINALE"
+        "NUOVA MUSICA IN ARRIVO: RESTA IN ASCOLTO",
+        "NATIVITY IN BLACK: UN OMAGGIO A OZZY OSBOURNE E AI BLACK SABBATH",
+        "LA BODEGA DI BIG FISH: GUARDA SU YOUTUBE IL DECIMO EPISODIO CON ZEDJAY",
+        "OUT TAPE — SUBCULTURA PROVINCIALE: TUTTI GLI EPISODI SUL CANALE YOUTUBE",
+        "AWESOME BEATS VOL. 2: WORK IN PROGRESS",
+        "CRATE DIGGING: LA RICERCA DEL SAMPLE PERFETTO, NEL CUORE DELL'HIP HOP",
+        "CAFFEINA & PLUGINS: APPROFONDIMENTI TECNICI CON NATIVE INSTRUMENT",
+        "SEGUI ZEDJAY SU INSTAGRAM PER LE PROSSIME NOVITÀ",
+        "ASCOLTA AWESOME BEATS VOL. 1",
+        "LA TANA: UNO SPAZIO DI RICERCA, MUSICA E CONDIVISIONE"
       ],
 
       /*
@@ -707,8 +674,8 @@
           enabled: true,
           kicker: "IN EVIDENZA",
           lines: [
-            "I beats di Zedjay ascoltati e giudicati dal goat dell'hip hop italiano, Big Fish. Selezionato tra migliaia di candidati, riceve il feedback positivo e qualche prezioso consiglio dal fondatore dei Sottotono (Ps. c'è anche il grande DJTSURA",
-            "— Guarda il X Ep. de La Bodega di Big Fish"
+            "Un ascolto speciale per i beat di ZEDJAY: Big Fish, tra i nomi di riferimento dell'hip hop italiano e fondatore dei Sottotono, ha selezionato il progetto tra migliaia di candidature per La Bodega. Un'occasione preziosa per ricevere feedback e consigli. Nel video c'è anche DJ Tsura.",
+            "Guarda il decimo episodio de La Bodega di Big Fish."
           ],
           linkLabel: "",
           linkUrl: "",
@@ -719,8 +686,8 @@
           enabled: true,
           kicker: "IN EVIDENZA",
           lines: [
-            "E' online il mio nuovo sito. All'interno ci trovi il catalogo di Beats, le prossime date, i miei collegamenti network, e notizie completamente inerenti al mio universo artistico e alle vicende che si svolgono nel mio spot creativo, La Tana. Il link sarà presente in tutte le bio dei miei canali social e tra qualche giorno sara indicizzato anche su google.",
-            "— Beats sempre freschi e notizie altamente underground."
+            "È online il nuovo sito di ZEDJAY: un punto di accesso al catalogo dei beat, alle prossime date, ai progetti e ai miei canali. Qui trovi aggiornamenti sul mio percorso musicale e su ciò che prende forma a La Tana, il mio spazio creativo.",
+            "Esplora il sito: beat, ricerca sonora e cultura underground, senza riempitivi."
           ],
           linkLabel: "",
           linkUrl: "",
@@ -731,8 +698,8 @@
           enabled: true,
           kicker: "IN EVIDENZA",
           lines: [
-            "Out Tape Retropodcast è una serie di 12 episodi autoprodotta nella tana da Zedjay in cui altri e tanti artisti provenienti dal cassinate, affrontano temi contemporanei riguardanti l'arte e la subcultura provinciale.",
-            "- Sul mio canale YouTube gli altri episodi completi."],
+            "Out Tape — Subcultura Provinciale è una serie indipendente di 12 episodi, ideata e prodotta da ZEDJAY a La Tana. Artisti del Cassinate si incontrano per raccontare arte, musica e sottoculture del territorio, tra esperienze personali e temi contemporanei.",
+            "Guarda tutti gli episodi sul mio canale YouTube."],
           linkLabel: "",
           linkUrl: "",
           image: "",
@@ -742,8 +709,8 @@
           enabled: true,
           kicker: "IN EVIDENZA",
           lines: [
-            "Caffeina & Plugins è un format in collaborazione con Native Instrument di approfondimento tecnico. Sono uno degli Ambassador italiani e questa e questo è il profilo instagram attraverso il quale divulgo contenuti inerenti all'universo Native Instruments, iZotope e all'intero ecosistema di plugin..",
-            "- Segui la pagina Instagram."],
+            "Caffeina & Plugins è il format dedicato all'approfondimento tecnico, realizzato in collaborazione con Native Instruments. Come Ambassador italiano, condivido contenuti, test e approfondimenti sull'ecosistema Native Instruments, iZotope e Plugin Alliance.",
+            "Segui il progetto su Instagram."],
           linkLabel: "",
           linkUrl: "",
           image: "https://zammacco8-dev.github.io/zedjay/assets/evidenza4.png",
@@ -753,8 +720,8 @@
           enabled: true,
           kicker: "IN EVIDENZA",
           lines: [
-            "Awesome Beats Vol.1 è un nuovo modo che ho studiato per avere un catalogo di beat fruibile con più leggerezza, oltrepassando il solito cloud. I miei migliori beats (protetti da licenza soundreef) li trovate nel primo link in basso.",
-            "- Ascoltali tutti, e se sei un drago rappaci sopra e mandami un provino che poi insieme facciamo un masterpiece."],
+            "Awesome Beats Vol. 1 raccoglie una selezione di beat in un catalogo immediato da esplorare e ascoltare. Le produzioni sono tutelate tramite Soundreef e sono disponibili attraverso il link dedicato.",
+            "Scegli il beat che senti tuo, scrivici sopra e mandami una demo: potremmo sviluppare insieme il prossimo progetto."],
           linkLabel: "",
           linkUrl: "",
           image: "https://zammacco8-dev.github.io/zedjay/assets/evidenza3.png",
@@ -764,8 +731,8 @@
           enabled: true,
           kicker: "IN EVIDENZA",
           lines: [
-            "Sconto 8% su Native Instruments, iZotope e Plugin Alliance. Qui trovi il mio link referral ufficiale: accedi subito all'8% di sconto su tutto l'hardware e il software di Native Instruments, iZotope e Plugin Alliance. Clicca, scegli la tua attrezzatura o i tuoi plugin e risparmia direttamente sul carrello.",
-            "Ottieni l'8% di sconto su tutto l'hardware e il software Native Instruments, iZotope e Plugin Alliance passando da questo link."],
+            "Attraverso il mio link referral ufficiale puoi ottenere uno sconto dell'8% sui prodotti Native Instruments, iZotope e Plugin Alliance. Esplora hardware e software, scegli ciò che ti serve e applica il vantaggio direttamente al tuo acquisto.",
+            "Accedi all'offerta tramite il link dedicato."],
           linkLabel: "",
           linkUrl: "",
           image: "https://zammacco8-dev.github.io/zedjay/assets/evidenza6.png",
@@ -775,7 +742,7 @@
 
       calendar: {
         enabled: true,
-        kicker: "LIVE",
+        kicker: "PROSSIME DATE",
         CALENDAR_ID: "zammacco8@gmail.com",
         API_KEY: "AIzaSyCv1DGfHz_63ZgliKl2i8nbvTbzccv7Ijc",
         maxResults: 250,
@@ -787,40 +754,40 @@
       biography: {
         title: "BIOGRAFIA",
         paragraphs: [
-          "Gianmarco Tomei, aka ZEDJAY (Zam aka Zedjay / Zed), inizia con la chitarra elettrica a 14 anni e suona dal vivo per oltre un decennio in tribute band rock e metal del Centro Italia, scegliendo di non pubblicare inediti per il calo del rock nel mercato attuale",
-          "Negli ultimi anni si dedica al beatmaking Hip Hop tramite crate digging, campionamento da vinile e strumenti reali, fondendo hip hop classico, rave, sonorità cinematografiche, G-Funk, Boom Bap e Lo-Fi. DJ nei club, integra nei set e nelle produzioni finger drumming e chitarra; nel 2026 viene selezionato tra migliaia di candidati per La Bodega di Big Fish",
-          "Ha suonato nei principali palchi e festival provinciali come chitarrista e DJ, anche al fianco dei Flaminio Maphia. Come promoter e direttore artistico nel Lazio e nel Cassinate ha ideato e organizzato vari eventi, tra cui Rock in Pontecorvo e il format gemello La Menola in Rock in un parco naturale",
-          "Tutto nasce ne LA TANA, il suo studio a Pontecorvo diventato punto di riferimento per i giovani e la scena locale, dove tiene lezioni private entry-level di chitarra, beatmaking e produzione con La Tana Labs",
-          "Qui ha anche ideato, prodotto e registrato i 12 episodi di Out Tape Retro Podcast - Subcultura Provinciale, intervistando dodici artisti locali legati al suo percorso per valorizzare musica, arte e cultura indipendente del Cassinate",
-          "Parallelamente è content creator e divulgatore tecnico su Instagram e YouTube con Caffeina & Plugins, nonché ambasciatore italiano ufficiale per Native Instruments e iZotope (inclusi i cataloghi iZotope e Plugin Alliance)"
+          "Gianmarco Tomei, in arte ZEDJAY (anche Zam aka Zedjay o Zed), si avvicina alla musica attraverso la chitarra elettrica, iniziando a suonare a 14 anni. Per oltre un decennio si esibisce dal vivo in tribute band rock e metal in tutto il Centro Italia, costruendo un percorso legato al palco e alla dimensione live.",
+          "Negli ultimi anni concentra la propria ricerca sul beatmaking hip hop, tra crate digging, campionamento da vinile e registrazione di strumenti reali. Nelle produzioni intreccia hip hop classico, Boom Bap, Lo-Fi, G-Funk, influenze rave e suggestioni cinematografiche. Come DJ porta finger drumming e chitarra nei set e nelle performance. Nel 2026 viene selezionato tra migliaia di candidature per La Bodega di Big Fish.",
+          "Nel corso della sua attività si esibisce su palchi e festival del territorio come chitarrista e DJ, anche al fianco dei Flaminio Maphia. Come promoter e direttore artistico attivo nel Lazio e nel Cassinate, idea e organizza eventi tra cui Rock in Pontecorvo e La Menola in Rock, format ospitato in un parco naturale.",
+          "Il suo quartier generale è La Tana, studio creativo a Pontecorvo e spazio di incontro per giovani e artisti della scena locale. Qui sviluppa La Tana Labs, con percorsi e lezioni individuali introduttive di chitarra, beatmaking e produzione musicale.",
+          "A La Tana prende forma anche Out Tape — Subcultura Provinciale, podcast indipendente di 12 episodi ideato, prodotto e registrato da ZEDJAY. Il progetto dà voce ad artisti del territorio, valorizzando musica, arte e cultura indipendente del Cassinate.",
+          "Parallelamente, attraverso Caffeina & Plugins, crea contenuti e approfondimenti tecnici per Instagram e YouTube. È Ambassador italiano per Native Instruments e iZotope, con contenuti dedicati anche all'ecosistema Plugin Alliance."
         ]
       },
 
       vision: {
-        title: "VISIONE",
+        title: "RICERCA SONORA",
         paragraphs: [
-          "La mia ricerca musicale si fonda sulla caccia ossessiva a suoni caldi, analogici e ricchi di materia o sample originali di strumenti suonati da me o da amici musicisti. Il punto di partenza è sempre la materia prima dei vinili e il crate digging: scavare tra le frequenze del passato per rievocare vecchie atmosfere e testualizzarle in chiave puramente moderna tra Boom Bap, Lo-Fi e G-Funk.",
-          "Non mi interessa la semplice nostalgia, ma la creazione di una vera e propria “prolunga sensoriale”: un ponte sonoro e fisico tra l'impronta organica dello strumento, la vibrazione del campionamento e le possibilità dell'era digitale. Questa visione converge verso un unico obiettivo: custodire la realizzazione di un grande masterpiece, un'opera d'insieme capace di fondere hip hop, matrici rock, influenze rave e suggestioni cinematografiche in un linguaggio fluido, radicato nel passato ma proiettato verso il futuro."
+          "La mia ricerca parte dal crate digging: ore passate tra dischi, copertine e solchi alla ricerca di quella texture, di quel frammento o di quel dettaglio capace di accendere un'idea. Mi interessano i suoni caldi, imperfetti e pieni di carattere, i sample trovati sui vinili e le parti suonate da me o da musicisti con cui condivido il percorso. Da questa materia prima nascono produzioni che attraversano Boom Bap, Lo-Fi e G-Funk.",
+          "Non cerco la nostalgia fine a sé stessa. Voglio mettere in dialogo l'impronta organica degli strumenti, la personalità del campionamento e le possibilità della produzione digitale. Il risultato è un linguaggio personale, costruito stratificando hip hop, radici rock, influenze rave e immaginari cinematografici: suoni con memoria, ma pensati per vivere nel presente."
         ]
       },
 
       links: [
-        { label: "Awesome Beats Vol.1", url: "https://zammacco8-dev.github.io/Awesome-Beats-Vol.1/", icon: "audio" },
-        { label: "facebook.com/gianmarcozedjay/", url: "https://www.facebook.com/gianmarcozedjay/", icon: "facebook" },
-        { label: "youtube.com/zamakazedjay", url: "https://www.youtube.com/@zamakazedjay", icon: "youtube" },
-        { label: "instagram.com/zamakazedjay", url: "https://www.instagram.com/zamakazedjay/", icon: "instagram" },
-        { label: "instagram.com/la_tana_di_zedjay", url: "https://www.instagram.com/la_tana_di_zedjay/", icon: "instagram" },
-        { label: "instagram.com/caffeinaeplugins/", url: "https://www.instagram.com/caffeinaeplugins/", icon: "instagram" },
-        { label: "Native Instrument IT Ambassador", url: "https://zammacco8-dev.github.io/Native-Instrument-IZotope-8-OFF/", icon: "tool" },
-        { label: "wa.me/393806815558", url: "https://wa.me/393806815558", icon: "whatsapp", group: "contact" },
-        { label: "zammacco8@gmail.com", url: "mailto:zammacco8@gmail.com", icon: "mail", group: "contact" }
+        { label: "Awesome Beats Vol. 1 — catalogo beat", url: "https://zammacco8-dev.github.io/Awesome-Beats-Vol.1/", icon: "audio" },
+        { label: "Facebook — ZEDJAY", url: "https://www.facebook.com/gianmarcozedjay/", icon: "facebook" },
+        { label: "YouTube — ZEDJAY", url: "https://www.youtube.com/@zamakazedjay", icon: "youtube" },
+        { label: "Instagram — ZEDJAY", url: "https://www.instagram.com/zamakazedjay/", icon: "instagram" },
+        { label: "Instagram — La Tana", url: "https://www.instagram.com/la_tana_di_zedjay/", icon: "instagram" },
+        { label: "Instagram — Caffeina & Plugins", url: "https://www.instagram.com/caffeinaeplugins/", icon: "instagram" },
+        { label: "Native Instruments & iZotope — Ambassador", url: "https://zammacco8-dev.github.io/Native-Instrument-IZotope-8-OFF/", icon: "tool" },
+        { label: "WhatsApp — contatti", url: "https://wa.me/393806815558", icon: "whatsapp", group: "contact" },
+        { label: "Email — contatti professionali", url: "mailto:zammacco8@gmail.com", icon: "mail", group: "contact" }
       ],
 
-      downloadTitle: "DOWNLOAD",
-      downloadDescription: "Tra i download n°4 free custom maps per traktor 4 pro realizzare da Zedjay (compreso il vinyl brake)",
+      downloadTitle: "RISORSE",
+      downloadDescription: "Scarica gratuitamente le quattro custom map per Traktor Pro 4 realizzate da ZEDJAY, incluso il Vinyl Brake.",
       downloads: [
-        { name: "Zedjay Traktor 4 Pro Maps (.zip)", file: "downloads/Zedjay Traktor 4PRO maps.zip" },
-        { name: "Zedjay Logo.pdf (.pdf)", file: "downloads/Zedjay Logo.pdf" }
+        { name: "Custom map ZEDJAY per Traktor Pro 4 (.zip)", file: "downloads/Zedjay Traktor 4PRO maps.zip" },
+        { name: "Logo ufficiale ZEDJAY (.pdf)", file: "downloads/Zedjay Logo.pdf" }
       ],
 
       galleryImages: [
@@ -833,7 +800,7 @@
 
       extraSections: [],
 
-      footer: "© ZEDJAY 2026 · ALL RIGHTS RESERVED"
+      footer: "© ZEDJAY 2026 · TUTTI I DIRITTI RISERVATI"
     };
 
     const iconSvg = {
@@ -959,7 +926,7 @@
             socialLink.href = socialUrl;
             socialLink.target = "_blank";
             socialLink.rel = "noopener noreferrer";
-            socialLink.textContent = instagramEmbed ? "APRI SU INSTAGRAM →" : "APRI SU FACEBOOK →";
+            socialLink.textContent = instagramEmbed ? "GUARDA SU INSTAGRAM →" : "GUARDA SU FACEBOOK →";
             box.appendChild(socialLink);
           }
         } else if (data.image) {
@@ -989,7 +956,7 @@
           a.href = data.linkUrl;
           a.target = "_blank";
           a.rel = "noopener";
-          a.textContent = data.linkLabel || "SCOPRI DI PIÙ →";
+          a.textContent = data.linkLabel || "APPROFONDISCI →";
           box.appendChild(a);
         }
 
@@ -1004,42 +971,22 @@
         const controls = document.createElement("div");
         controls.className = "spotlight-controls";
 
-        const arrows = document.createElement("div");
-        arrows.className = "spotlight-arrows";
-
-        const previous = document.createElement("button");
-        previous.className = "spotlight-arrow";
-        previous.type = "button";
-        previous.textContent = "‹";
-        previous.setAttribute("aria-label", "Notizia precedente");
-
-        const next = document.createElement("button");
-        next.className = "spotlight-arrow";
-        next.type = "button";
-        next.textContent = "›";
-        next.setAttribute("aria-label", "Notizia successiva");
-
-        arrows.append(previous, next);
-
         const pagination = document.createElement("div");
         pagination.className = "spotlight-pagination";
-        pagination.setAttribute("aria-label", "Seleziona notizia");
+        pagination.setAttribute("role", "group");
+        pagination.setAttribute("aria-label", "Indicatori delle notizie in evidenza");
 
         const dots = slidesData.map((_, index) => {
           const dot = document.createElement("button");
           dot.className = "spotlight-dot";
           dot.type = "button";
-          dot.setAttribute("aria-label", `Vai alla notizia ${index + 1}`);
+          dot.setAttribute("aria-label", `Mostra la notizia ${index + 1}`);
           dot.addEventListener("click", () => {
             viewport.scrollTo({ left: index * viewport.clientWidth, behavior: "smooth" });
           });
           pagination.appendChild(dot);
           return dot;
         });
-
-        const counter = document.createElement("span");
-        counter.className = "spotlight-counter";
-        pagination.appendChild(counter);
 
         const getCurrentIndex = () => Math.max(0, Math.min(
           slidesData.length - 1,
@@ -1048,20 +995,10 @@
 
         const updateControls = () => {
           const current = getCurrentIndex();
-          previous.disabled = current === 0;
-          next.disabled = current === slidesData.length - 1;
           dots.forEach((dot, index) => {
             dot.setAttribute("aria-current", index === current ? "true" : "false");
           });
-          counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slidesData.length).padStart(2, "0")}`;
         };
-
-        previous.addEventListener("click", () => {
-          viewport.scrollTo({ left: Math.max(0, (getCurrentIndex() - 1) * viewport.clientWidth), behavior: "smooth" });
-        });
-        next.addEventListener("click", () => {
-          viewport.scrollTo({ left: Math.min((slidesData.length - 1) * viewport.clientWidth, (getCurrentIndex() + 1) * viewport.clientWidth), behavior: "smooth" });
-        });
 
         let scrollTimer;
         viewport.addEventListener("scroll", () => {
@@ -1069,7 +1006,7 @@
           scrollTimer = window.setTimeout(updateControls, 70);
         }, { passive: true });
 
-        controls.append(arrows, pagination);
+        controls.appendChild(pagination);
         carousel.appendChild(controls);
         updateControls();
       }
@@ -1302,7 +1239,7 @@
     } else {
       const empty = document.createElement("span");
       empty.style.cssText = "font-size:11px;color:rgba(255,255,255,.65)";
-      empty.textContent = "Nuovi file in arrivo.";
+      empty.textContent = "Nuove risorse in arrivo.";
       downloadList.appendChild(empty);
     }
 
