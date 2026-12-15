@@ -663,7 +663,7 @@
        * - instagramUrl: link a un post/reel Instagram pubblico (facoltativo)
        * - facebookUrl: link a un post/video Facebook pubblico (facoltativo)
        * - image: percorso immagine, ad es. "assets/news/foto.jpg" (facoltativo)
-       * - linkLabel e linkUrl: link esterno (facoltativi)
+       * - externalLinkLabel e externalLinkUrl (oppure linkLabel e linkUrl): link esterno collegato che compare subito sotto il testo (facoltativi)
        * Puoi usare video, immagine o anche solo testo.
        * Se inserisci un video social/YouTube e un'immagine, viene mostrato prima il video.
        * I contenuti social devono essere pubblici e consentire l'incorporamento.
@@ -676,8 +676,8 @@
             "I beats di Zedjay ascoltati e giudicati dal GOAT dell'hip hop italiano, Big Fish. Selezionato tra migliaia di candidati, riceve feedback positivo e preziosi consigli dal fondatore dei Sottotono (Ps. c'è anche il grande DJ Tsura).",
             "— Guarda il X Ep. de La Bodega di Big Fish"
           ],
-          linkLabel: "",
-          linkUrl: "",
+          externalLinkLabel: "",
+          externalLinkUrl: "",
           image: "",
           youtubeUrl: "https://youtu.be/GOAl2Pr5cAc?si=UsIoSeEwznjUPwqS"
         },
@@ -688,8 +688,8 @@
             "È online il mio nuovo portale: un'evoluzione dei vecchi siti, Linktree e cataloghi online. Dentro trovi il catalogo di Beats, le prossime date, i collegamenti network e novità sul mio universo artistico e sulle vicende del mio spot creativo, La Tana. Il link sarà in tutte le bio dei miei canali social e tra qualche giorno sarà indicizzato anche su Google.",
             "— Beats sempre freschi e notizie altamente underground."
           ],
-          linkLabel: "",
-          linkUrl: "",
+          externalLinkLabel: "",
+          externalLinkUrl: "",
           image: "https://zammacco8-dev.github.io/zedjay/assets/evidenza2.png",
           youtubeUrl: ""
         },
@@ -698,9 +698,10 @@
           kicker: "PODCAST",
           lines: [
             "Out Tape Retropodcast è una serie da 12 episodi autoprodotta nella Tana da Zedjay: numerosi artisti del cassinate raccontano e discutono temi contemporanei sull'arte e sulla subcultura provinciale.",
-            "- Tutti gli episodi completi sono disponibili sul mio canale YouTube."],
-          linkLabel: "",
-          linkUrl: "",
+            "- Tutti gli episodi completi sono disponibili sul mio canale YouTube."
+          ],
+          externalLinkLabel: "",
+          externalLinkUrl: "",
           image: "",
           youtubeUrl: "https://youtu.be/2tpLpz3WlJg?si=10Cqszn-pciapF62"
         },
@@ -709,9 +710,10 @@
           kicker: "NEW FORMAT",
           lines: [
             "Caffeina & Plugins è un format di approfondimento tecnico realizzato in collaborazione con Native Instruments. In qualità di Ambassador italiano NI, utilizzo questo spazio per divulgare contenuti dedicati al loro universo e all'intero ecosistema di plugin iZotope.",
-            "- Segui la pagina Instagram."],
-          linkLabel: "",
-          linkUrl: "",
+            "- Segui la pagina Instagram."
+          ],
+          externalLinkLabel: "",
+          externalLinkUrl: "",
           image: "https://zammacco8-dev.github.io/zedjay/assets/evidenza4.png",
           youtubeUrl: ""
         },
@@ -720,9 +722,10 @@
           kicker: "CATALOGO BEATS",
           lines: [
             "Awesome Beats Vol.1 è il mio nuovo catalogo di beat pensato per essere ascoltato con più leggerezza, oltre i soliti cloud. I miei beats migliori (tutelati con licenza Soundreef) sono nel primo link qui sotto.",
-            "- Ascoltali tutti, e se sei un drago rappaci sopra e mandami un provino: poi insieme facciamo un masterpiece."],
-          linkLabel: "",
-          linkUrl: "",
+            "- Ascoltali tutti, e se sei un drago rappaci sopra e mandami un provino: poi insieme facciamo un masterpiece."
+          ],
+          externalLinkLabel: "",
+          externalLinkUrl: "",
           image: "https://zammacco8-dev.github.io/zedjay/assets/evidenza3.png",
           youtubeUrl: ""
         },
@@ -731,9 +734,10 @@
           kicker: "ZEDJAY x NATIVE INSTRUMENT",
           lines: [
             "Sconto 8% su Native Instruments, iZotope e Plugin Alliance. Qui trovi il mio link referral ufficiale: accedi subito all'8% di sconto su tutto l'hardware e il software di Native Instruments, iZotope e Plugin Alliance. Clicca, scegli la tua attrezzatura o i tuoi plugin e risparmia direttamente sul carrello.",
-            "- Ottieni l'8% di sconto su tutto l'hardware e il software Native Instruments, iZotope e Plugin Alliance passando dall'ultimo link nel tree in basso."],
-          linkLabel: "",
-          linkUrl: "",
+            "- Ottieni l'8% di sconto su tutto l'hardware e il software Native Instruments, iZotope e Plugin Alliance passando dall'ultimo link nel tree in basso."
+          ],
+          externalLinkLabel: "",
+          externalLinkUrl: "",
           image: "https://zammacco8-dev.github.io/zedjay/assets/evidenza6.png",
           youtubeUrl: ""
         }
@@ -836,6 +840,14 @@
         }
       } catch (_) { /* URL non valida: resta disponibile il link esterno */ }
       return null;
+    }
+
+    function normalizeExternalUrl(rawUrl) {
+      const trimmed = String(rawUrl || "").trim();
+      if (!trimmed) return "";
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      if (/^\/\//.test(trimmed)) return `https:${trimmed}`;
+      return `https://${trimmed}`;
     }
 
     function bindPauseOnInteraction(element, onPause, onResume) {
@@ -949,13 +961,15 @@
           box.appendChild(textWrap);
         }
 
-        if (data.linkUrl) {
+        const rawExternalUrl = data.externalLinkUrl || data.linkUrl;
+        const normalizedExternalUrl = normalizeExternalUrl(rawExternalUrl);
+        if (normalizedExternalUrl) {
           const a = document.createElement("a");
           a.className = "spotlight-link";
-          a.href = data.linkUrl;
+          a.href = normalizedExternalUrl;
           a.target = "_blank";
-          a.rel = "noopener";
-          a.textContent = data.linkLabel || "SCOPRI DI PIÙ →";
+          a.rel = "noopener noreferrer";
+          a.textContent = (data.externalLinkLabel || data.linkLabel || "").trim() || "APRI LINK ESTERNO →";
           box.appendChild(a);
         }
 
@@ -1112,9 +1126,6 @@
       const list = document.createElement("div");
       list.className = "calendar-list";
 
-
-
-
       box.appendChild(list);
 
       container.appendChild(box);
@@ -1144,7 +1155,6 @@
       function renderEvents(events, status) {
         list.replaceChildren();
         if (!events.length) {
-
           return;
         }
 
@@ -1166,8 +1176,6 @@
           const isNext = (startIdx + idx) === nextIdx;
           list.appendChild(buildRowElement(ev, isNext));
         });
-
-
       }
 
       async function refreshCalendar() {
