@@ -186,6 +186,96 @@
       width:100%;
     }
 
+    /* CAROSELLO IN EVIDENZA: una notizia alla volta */
+    .spotlight-carousel {
+      width:100%;
+      min-width:0;
+    }
+    .spotlight-viewport {
+      width:100%;
+      overflow-x:auto;
+      overflow-y:hidden;
+      scroll-snap-type:x mandatory;
+      scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
+      overscroll-behavior-x:contain;
+    }
+    .spotlight-viewport::-webkit-scrollbar { display:none; }
+    .spotlight-track {
+      display:flex;
+      width:100%;
+      align-items:stretch;
+    }
+    .spotlight-slide {
+      flex:0 0 100%;
+      min-width:100%;
+      scroll-snap-align:start;
+      scroll-snap-stop:always;
+    }
+    .spotlight-controls {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:10px;
+    }
+    .spotlight-arrows {
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .spotlight-arrow {
+      display:grid;
+      place-items:center;
+      width:27px;
+      height:27px;
+      padding:0;
+      color:var(--white);
+      background:transparent;
+      border:1px solid rgba(255,255,255,.35);
+      border-radius:50%;
+      font:inherit;
+      font-size:15px;
+      line-height:1;
+      cursor:pointer;
+      transition:background .2s ease, border-color .2s ease, opacity .2s ease;
+    }
+    .spotlight-arrow:hover {
+      background:rgba(255,255,255,.12);
+      border-color:rgba(255,255,255,.75);
+    }
+    .spotlight-arrow:disabled {
+      opacity:.3;
+      cursor:default;
+    }
+    .spotlight-pagination {
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:6px;
+    }
+    .spotlight-dot {
+      width:6px;
+      height:6px;
+      padding:0;
+      border:0;
+      border-radius:50%;
+      background:rgba(255,255,255,.3);
+      cursor:pointer;
+      transition:background .2s ease, transform .2s ease;
+    }
+    .spotlight-dot[aria-current="true"] {
+      background:#fff;
+      transform:scale(1.35);
+    }
+    .spotlight-counter {
+      margin-left:5px;
+      color:rgba(255,255,255,.55);
+      font-size:9px;
+      letter-spacing:.12em;
+      white-space:nowrap;
+    }
+
     .panel-box {
       width:100%;
       border-left:1px solid rgba(255,255,255,.35);
@@ -589,18 +679,77 @@
         "VIENI A TROVARMI NELLA TANA E CUCINIAMO INSIEME UN PIATTO ORIGINALE"
       ],
 
-      spotlight: {
-        enabled: true,
-        kicker: "IN EVIDENZA",
-        lines: [
-          "I beat di Zedjay ascoltati e giudicati dal goat dell'hip hop italiano, Big Fish. Selezionato tra migliaia di candidati, riceve il feedback positivo e qualche prezioso consiglio dal fondatore dei Sottotono   ",
-          "— Guarda il decimo episodio di La Bodega di Big Fish"
-        ],
-        linkLabel: "",
-        linkUrl: "",
-        image: "",
-        youtubeUrl: "https://youtu.be/GOAl2Pr5cAc?si=UsIoSeEwznjUPwqS"
-      },
+      /*
+       * IN EVIDENZA — MODIFICA QUI LE 6 NOTIZIE
+       * Ogni oggetto è una slide indipendente.
+       * Per ogni notizia puoi usare:
+       * - kicker: etichetta sopra il contenuto
+       * - lines: una o più righe di testo
+       * - youtubeUrl: link YouTube (facoltativo)
+       * - image: percorso immagine, ad es. "assets/news/foto.jpg" (facoltativo)
+       * - linkLabel e linkUrl: link esterno (facoltativi)
+       * Puoi usare video, immagine o anche solo testo.
+       * Se inserisci sia video sia immagine, viene mostrato prima il video.
+       */
+      spotlights: [
+        {
+          enabled: true,
+          kicker: "IN EVIDENZA",
+          lines: [
+            "I beat di Zedjay ascoltati e giudicati dal goat dell'hip hop italiano, Big Fish. Selezionato tra migliaia di candidati, riceve il feedback positivo e qualche prezioso consiglio dal fondatore dei Sottotono",
+            "— Guarda il decimo episodio di La Bodega di Big Fish"
+          ],
+          linkLabel: "",
+          linkUrl: "",
+          image: "",
+          youtubeUrl: "https://youtu.be/GOAl2Pr5cAc?si=UsIoSeEwznjUPwqS"
+        },
+        {
+          enabled: true,
+          kicker: "IN EVIDENZA 02",
+          lines: ["Inserisci qui il testo della seconda notizia."],
+          linkLabel: "",
+          linkUrl: "",
+          image: "",
+          youtubeUrl: ""
+        },
+        {
+          enabled: true,
+          kicker: "IN EVIDENZA 03",
+          lines: ["Inserisci qui il testo della terza notizia."],
+          linkLabel: "",
+          linkUrl: "",
+          image: "",
+          youtubeUrl: ""
+        },
+        {
+          enabled: true,
+          kicker: "IN EVIDENZA 04",
+          lines: ["Inserisci qui il testo della quarta notizia."],
+          linkLabel: "",
+          linkUrl: "",
+          image: "",
+          youtubeUrl: ""
+        },
+        {
+          enabled: true,
+          kicker: "IN EVIDENZA 05",
+          lines: ["Inserisci qui il testo della quinta notizia."],
+          linkLabel: "",
+          linkUrl: "",
+          image: "",
+          youtubeUrl: ""
+        },
+        {
+          enabled: true,
+          kicker: "IN EVIDENZA 06",
+          lines: ["Inserisci qui il testo della sesta notizia."],
+          linkLabel: "",
+          linkUrl: "",
+          image: "",
+          youtubeUrl: ""
+        }
+      ],
 
       calendar: {
         enabled: true,
@@ -683,62 +832,167 @@
 
     function renderSpotlight() {
       const container = document.getElementById("spotlightBox");
-      const data = SITE_CONTENT.spotlight;
+      const items = Array.isArray(SITE_CONTENT.spotlights)
+        ? SITE_CONTENT.spotlights
+        : (SITE_CONTENT.spotlight ? [SITE_CONTENT.spotlight] : []);
+
       container.replaceChildren();
-      if (!data || !data.enabled) return;
+      const slidesData = items.filter(item => item && item.enabled !== false);
+      if (!slidesData.length) return;
 
-      const box = document.createElement("div");
-      box.className = "panel-box";
+      const carousel = document.createElement("div");
+      carousel.className = "spotlight-carousel";
 
-      if (data.kicker) {
-        const kicker = document.createElement("div");
-        kicker.className = "panel-kicker";
-        kicker.textContent = data.kicker;
-        box.appendChild(kicker);
-      }
+      const viewport = document.createElement("div");
+      viewport.className = "spotlight-viewport";
+      viewport.setAttribute("aria-label", "Notizie in evidenza");
+      viewport.setAttribute("tabindex", "0");
 
-      const ytId = extractYouTubeId(data.youtubeUrl);
-      if (ytId) {
-        const videoWrap = document.createElement("div");
-        videoWrap.className = "spotlight-video";
-        const iframe = document.createElement("iframe");
-        iframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1`;
-        iframe.title = "Video in evidenza ZEDJAY";
-        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-        iframe.allowFullscreen = true;
-        iframe.loading = "eager";
-        videoWrap.appendChild(iframe);
-        box.appendChild(videoWrap);
-      } else if (data.image) {
-        const img = document.createElement("img");
-        img.className = "spotlight-image";
-        img.src = data.image;
-        img.alt = data.kicker || "In evidenza ZEDJAY";
-        box.appendChild(img);
-      }
+      const track = document.createElement("div");
+      track.className = "spotlight-track";
 
-      if (Array.isArray(data.lines) && data.lines.length) {
-        const textWrap = document.createElement("div");
-        textWrap.className = "spotlight-text";
-        data.lines.forEach(line => {
-          const p = document.createElement("p");
-          p.textContent = line;
-          textWrap.appendChild(p);
+      slidesData.forEach((data, index) => {
+        const slide = document.createElement("div");
+        slide.className = "spotlight-slide";
+        slide.setAttribute("role", "group");
+        slide.setAttribute("aria-roledescription", "slide");
+        slide.setAttribute("aria-label", `${index + 1} di ${slidesData.length}`);
+
+        const box = document.createElement("div");
+        box.className = "panel-box";
+
+        if (data.kicker) {
+          const kicker = document.createElement("div");
+          kicker.className = "panel-kicker";
+          kicker.textContent = data.kicker;
+          box.appendChild(kicker);
+        }
+
+        const ytId = extractYouTubeId(data.youtubeUrl);
+        if (ytId) {
+          const videoWrap = document.createElement("div");
+          videoWrap.className = "spotlight-video";
+          const iframe = document.createElement("iframe");
+          iframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1`;
+          iframe.title = data.kicker || `Video in evidenza ${index + 1}`;
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          iframe.allowFullscreen = true;
+          iframe.loading = index === 0 ? "eager" : "lazy";
+          videoWrap.appendChild(iframe);
+          box.appendChild(videoWrap);
+        } else if (data.image) {
+          const img = document.createElement("img");
+          img.className = "spotlight-image";
+          img.src = data.image;
+          img.alt = data.imageAlt || data.kicker || "Immagine in evidenza ZEDJAY";
+          img.loading = index === 0 ? "eager" : "lazy";
+          img.decoding = "async";
+          box.appendChild(img);
+        }
+
+        if (Array.isArray(data.lines) && data.lines.length) {
+          const textWrap = document.createElement("div");
+          textWrap.className = "spotlight-text";
+          data.lines.forEach(line => {
+            const p = document.createElement("p");
+            p.textContent = line;
+            textWrap.appendChild(p);
+          });
+          box.appendChild(textWrap);
+        }
+
+        if (data.linkUrl) {
+          const a = document.createElement("a");
+          a.className = "spotlight-link";
+          a.href = data.linkUrl;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = data.linkLabel || "SCOPRI DI PIÙ →";
+          box.appendChild(a);
+        }
+
+        slide.appendChild(box);
+        track.appendChild(slide);
+      });
+
+      viewport.appendChild(track);
+      carousel.appendChild(viewport);
+
+      if (slidesData.length > 1) {
+        const controls = document.createElement("div");
+        controls.className = "spotlight-controls";
+
+        const arrows = document.createElement("div");
+        arrows.className = "spotlight-arrows";
+
+        const previous = document.createElement("button");
+        previous.className = "spotlight-arrow";
+        previous.type = "button";
+        previous.textContent = "‹";
+        previous.setAttribute("aria-label", "Notizia precedente");
+
+        const next = document.createElement("button");
+        next.className = "spotlight-arrow";
+        next.type = "button";
+        next.textContent = "›";
+        next.setAttribute("aria-label", "Notizia successiva");
+
+        arrows.append(previous, next);
+
+        const pagination = document.createElement("div");
+        pagination.className = "spotlight-pagination";
+        pagination.setAttribute("aria-label", "Seleziona notizia");
+
+        const dots = slidesData.map((_, index) => {
+          const dot = document.createElement("button");
+          dot.className = "spotlight-dot";
+          dot.type = "button";
+          dot.setAttribute("aria-label", `Vai alla notizia ${index + 1}`);
+          dot.addEventListener("click", () => {
+            viewport.scrollTo({ left: index * viewport.clientWidth, behavior: "smooth" });
+          });
+          pagination.appendChild(dot);
+          return dot;
         });
-        box.appendChild(textWrap);
+
+        const counter = document.createElement("span");
+        counter.className = "spotlight-counter";
+        pagination.appendChild(counter);
+
+        const getCurrentIndex = () => Math.max(0, Math.min(
+          slidesData.length - 1,
+          Math.round(viewport.scrollLeft / Math.max(1, viewport.clientWidth))
+        ));
+
+        const updateControls = () => {
+          const current = getCurrentIndex();
+          previous.disabled = current === 0;
+          next.disabled = current === slidesData.length - 1;
+          dots.forEach((dot, index) => {
+            dot.setAttribute("aria-current", index === current ? "true" : "false");
+          });
+          counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slidesData.length).padStart(2, "0")}`;
+        };
+
+        previous.addEventListener("click", () => {
+          viewport.scrollTo({ left: Math.max(0, (getCurrentIndex() - 1) * viewport.clientWidth), behavior: "smooth" });
+        });
+        next.addEventListener("click", () => {
+          viewport.scrollTo({ left: Math.min((slidesData.length - 1) * viewport.clientWidth, (getCurrentIndex() + 1) * viewport.clientWidth), behavior: "smooth" });
+        });
+
+        let scrollTimer;
+        viewport.addEventListener("scroll", () => {
+          window.clearTimeout(scrollTimer);
+          scrollTimer = window.setTimeout(updateControls, 70);
+        }, { passive: true });
+
+        controls.append(arrows, pagination);
+        carousel.appendChild(controls);
+        updateControls();
       }
 
-      if (data.linkUrl) {
-        const a = document.createElement("a");
-        a.className = "spotlight-link";
-        a.href = data.linkUrl;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.textContent = data.linkLabel || "SCOPRI DI PIÙ →";
-        box.appendChild(a);
-      }
-
-      container.appendChild(box);
+      container.appendChild(carousel);
     }
     renderSpotlight();
 
