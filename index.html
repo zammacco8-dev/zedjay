@@ -468,6 +468,13 @@
       animation:marquee 28s linear infinite;
       will-change:transform;
     }
+    .ticker.is-paused .ticker-track,
+    .gallery-strip.is-paused .gallery-track { animation-play-state:paused; }
+    @media (hover:hover) {
+      .ticker:hover .ticker-track,
+      .gallery-strip:hover .gallery-track { animation-play-state:paused; }
+    }
+    .ticker, .gallery-strip { touch-action:pan-y; }
     .ticker span {
       display:block;
       flex:0 0 auto;
@@ -519,6 +526,7 @@
       animation:gallery-marquee var(--gallery-duration, 36s) linear infinite;
       will-change:transform;
     }
+    .gallery-strip.is-paused .gallery-track { animation-play-state:paused; }
     .gallery-set {
       display:flex; flex:0 0 auto; align-items:stretch; gap:clamp(5px, .8vw, 12px);
       width:max-content; height:100%; padding-right:clamp(5px, .8vw, 12px);
@@ -686,10 +694,13 @@
        * - kicker: etichetta sopra il contenuto
        * - lines: una o più righe di testo
        * - youtubeUrl: link YouTube (facoltativo)
+       * - instagramUrl: link a un post/reel Instagram pubblico (facoltativo)
+       * - facebookUrl: link a un post/video Facebook pubblico (facoltativo)
        * - image: percorso immagine, ad es. "assets/news/foto.jpg" (facoltativo)
        * - linkLabel e linkUrl: link esterno (facoltativi)
        * Puoi usare video, immagine o anche solo testo.
-       * Se inserisci sia video sia immagine, viene mostrato prima il video.
+       * Se inserisci un video social/YouTube e un'immagine, viene mostrato prima il video.
+       * I contenuti social devono essere pubblici e consentire l'incorporamento.
        */
       spotlights: [
         {
@@ -835,6 +846,50 @@
       return match ? match[1] : null;
     }
 
+    function getSocialEmbed(url, platform) {
+      if (!url) return null;
+      try {
+        const parsed = new URL(url);
+        const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+        if (platform === "instagram" && host === "instagram.com") {
+          const match = parsed.pathname.match(/^\/(p|reel|tv)\/([A-Za-z0-9_-]+)\/?$/);
+          if (!match) return null;
+          return `https://www.instagram.com/${match[1]}/${match[2]}/embed`;
+        }
+        if (platform === "facebook" && ["facebook.com", "m.facebook.com", "fb.watch"].includes(host)) {
+          if (host === "fb.watch") return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(parsed.href)}&show_text=false`;
+          const isVideo = /\/(watch|videos)\//i.test(parsed.pathname) || parsed.searchParams.has("v");
+          const plugin = isVideo ? "video" : "post";
+          return `https://www.facebook.com/plugins/${plugin}.php?href=${encodeURIComponent(parsed.href)}&show_text=false&width=500`;
+        }
+      } catch (_) { /* URL non valida: resta disponibile il link esterno */ }
+      return null;
+    }
+
+    function bindPauseOnInteraction(element, onPause, onResume) {
+      if (!element) return;
+      const pause = () => {
+        if (element.classList.contains("is-paused")) return;
+        element.classList.add("is-paused");
+        if (onPause) onPause();
+      };
+      const resume = () => {
+        if (!element.classList.contains("is-paused")) return;
+        element.classList.remove("is-paused");
+        if (onResume) onResume();
+      };
+      element.addEventListener("pointerenter", pause);
+      element.addEventListener("pointerleave", resume);
+      element.addEventListener("pointerdown", pause, { passive: true });
+      ["pointerup", "pointercancel"].forEach(type => element.addEventListener(type, resume, { passive: true }));
+      element.addEventListener("focusin", pause);
+      element.addEventListener("focusout", event => {
+        if (!element.contains(event.relatedTarget)) resume();
+      });
+      element.addEventListener("touchstart", pause, { passive: true });
+      ["touchend", "touchcancel"].forEach(type => element.addEventListener(type, resume, { passive: true }));
+    }
+
     function renderSpotlight() {
       const container = document.getElementById("spotlightBox");
       const items = Array.isArray(SITE_CONTENT.spotlights)
@@ -874,17 +929,33 @@
         }
 
         const ytId = extractYouTubeId(data.youtubeUrl);
-        if (ytId) {
+        const instagramEmbed = !ytId && getSocialEmbed(data.instagramUrl, "instagram");
+        const facebookEmbed = !ytId && !instagramEmbed && getSocialEmbed(data.facebookUrl, "facebook");
+        const embedUrl = ytId
+          ? `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1`
+          : (instagramEmbed || facebookEmbed);
+        if (embedUrl) {
           const videoWrap = document.createElement("div");
           videoWrap.className = "spotlight-video";
           const iframe = document.createElement("iframe");
-          iframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1`;
-          iframe.title = data.kicker || `Video in evidenza ${index + 1}`;
-          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          iframe.src = embedUrl;
+          iframe.title = data.kicker || `Contenuto in evidenza ${index + 1}`;
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
           iframe.allowFullscreen = true;
           iframe.loading = index === 0 ? "eager" : "lazy";
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
           videoWrap.appendChild(iframe);
           box.appendChild(videoWrap);
+          const socialUrl = instagramEmbed ? data.instagramUrl : (facebookEmbed ? data.facebookUrl : "");
+          if (socialUrl) {
+            const socialLink = document.createElement("a");
+            socialLink.className = "spotlight-link";
+            socialLink.href = socialUrl;
+            socialLink.target = "_blank";
+            socialLink.rel = "noopener noreferrer";
+            socialLink.textContent = instagramEmbed ? "APRI SU INSTAGRAM →" : "APRI SU FACEBOOK →";
+            box.appendChild(socialLink);
+          }
         } else if (data.image) {
           const img = document.createElement("img");
           img.className = "spotlight-image";
@@ -998,6 +1069,29 @@
       }
 
       container.appendChild(carousel);
+
+      if (slidesData.length > 1) {
+        let spotlightTimer;
+        const scheduleNextSlide = () => {
+          window.clearTimeout(spotlightTimer);
+          spotlightTimer = window.setTimeout(() => {
+            const current = Math.max(0, Math.min(
+              slidesData.length - 1,
+              Math.round(viewport.scrollLeft / Math.max(1, viewport.clientWidth))
+            ));
+            const nextIndex = (current + 1) % slidesData.length;
+            viewport.scrollTo({ left: nextIndex * viewport.clientWidth, behavior: "smooth" });
+            scheduleNextSlide();
+          }, 5000);
+        };
+        bindPauseOnInteraction(carousel,
+          () => window.clearTimeout(spotlightTimer),
+          scheduleNextSlide
+        );
+        scheduleNextSlide();
+      } else {
+        bindPauseOnInteraction(carousel);
+      }
     }
     renderSpotlight();
 
@@ -1226,6 +1320,7 @@
       ticker.replaceChildren(first, second);
     }
     buildTicker();
+    bindPauseOnInteraction(document.querySelector(".ticker"));
     window.addEventListener("resize", buildTicker);
 
     const gallerySection = document.getElementById("gallerySection");
@@ -1264,6 +1359,7 @@
       Promise.all(images.map(img => img.decode ? img.decode().catch(() => {}) : Promise.resolve())).then(fillUntilWideEnough);
     }
     buildGallery();
+    bindPauseOnInteraction(gallerySection);
     window.addEventListener("resize", () => {
       clearTimeout(galleryResizeTimer);
       galleryResizeTimer = setTimeout(buildGallery, 180);
