@@ -185,6 +185,33 @@
     .hero-panel-slot {
       width:100%;
     }
+    .featured-project-link {
+      width:100%;
+      padding:clamp(7px, 1.2vh, 12px) 0;
+    }
+    .featured-project-link a {
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:7px;
+      color:var(--white);
+      text-decoration:none;
+      border-left:1px solid rgba(255,255,255,.35);
+      padding:3px 0 3px clamp(10px, min(1.8vw, 2vh), 18px);
+      transition:opacity .2s ease;
+    }
+    .featured-project-link a:hover { opacity:.68; }
+    .featured-project-kicker {
+      color:rgba(255,255,255,.55);
+      font-size:clamp(8px, min(1.1vw, 1.25vh), 10px);
+      letter-spacing:.28em;
+      text-transform:uppercase;
+    }
+    .featured-project-title {
+      font-size:clamp(10px, min(1.5vw, 1.8vh), 14px);
+      letter-spacing:.16em;
+      text-transform:uppercase;
+    }
 
     /* CAROSELLO IN EVIDENZA: una notizia alla volta */
     .spotlight-carousel {
@@ -604,6 +631,15 @@
 
       <div class="hero-panels">
         <div class="hero-panel-slot" id="spotlightBox" aria-label="In evidenza"></div>
+
+        <!-- Link dedicato ad Awesome Beats Vol. 1: tra In evidenza e Calendario -->
+        <nav class="featured-project-link" aria-label="Progetto in evidenza">
+          <a href="https://zammacco8-dev.github.io/Awesome-Beats-Vol.1/" target="_blank" rel="noopener">
+            <span class="featured-project-kicker">ESPLORA IL CATALOGO</span>
+            <span class="featured-project-title">Awesome Beats Vol. 1 <span aria-hidden="true">↗</span></span>
+          </a>
+        </nav>
+
         <div class="hero-panel-slot" id="calendarBox" aria-label="Calendario"></div>
       </div>
     </header>
@@ -772,7 +808,6 @@
       },
 
       links: [
-        { label: "Awesome Beats Vol. 1 — catalogo beat", url: "https://zammacco8-dev.github.io/Awesome-Beats-Vol.1/", icon: "audio" },
         { label: "Facebook — ZEDJAY", url: "https://www.facebook.com/gianmarcozedjay/", icon: "facebook" },
         { label: "YouTube — ZEDJAY", url: "https://www.youtube.com/@zamakazedjay", icon: "youtube" },
         { label: "Instagram — ZEDJAY", url: "https://www.instagram.com/zamakazedjay/", icon: "instagram" },
