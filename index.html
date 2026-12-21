@@ -757,7 +757,7 @@
       biography: {
         title: "BIOGRAFIA",
         paragraphs: [
-          "Gianmarco Tomei, aka ZEDJAY (Zam aka Zedjay / Zed), inizia con la chitarra elettrica a 14 anni e suona dal vivo per oltre un decennio in tribute band rock e metal del Centro Italia, scegliendo di non pubblicare inediti per il calo del rock nel mercato attuale",
+          "Gianmarco Tomei, aka ZEDJAY (Zam aka Zedjay / Zed), inizia con la chitarra elettrica a 14 anni e suona dal vivo per oltre un decennio in tribute band rock e metal in tutto il cassinate, scegliendo di non pubblicare inediti per il calo del rock nel mercato attuale",
           "Negli ultimi anni si dedica al beatmaking Hip Hop tramite crate digging, campionamento da vinile e strumenti reali, fondendo hip hop classico, rave, sonorità cinematografiche, G-Funk, Boom Bap e Lo-Fi. DJ nei club, integra nei set e nelle produzioni finger drumming e chitarra; nel 2026 viene selezionato tra migliaia di candidati per La Bodega di Big Fish",
           "Ha suonato nei principali palchi e festival provinciali come chitarrista e DJ, anche al fianco dei Flaminio Maphia. Come promoter e direttore artistico nel Lazio e nel Cassinate ha ideato e organizzato vari eventi, tra cui Rock in Pontecorvo e il format gemello La Menola in Rock in un parco naturale",
           "Tutto nasce ne LA TANA, il suo studio a Pontecorvo diventato punto di riferimento per i giovani e la scena locale, dove tiene lezioni private entry-level di chitarra, beatmaking e produzione con La Tana Labs",
@@ -1218,9 +1218,14 @@
       const a = document.createElement("a");
       a.className = "link-row";
       a.href = item.url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      if (item.url.startsWith("mailto:")) { a.removeAttribute("target"); }
+      const openInSameTab =
+        item.url.startsWith("mailto:") ||
+        item.label === "Awesome Beats Vol.1" ||
+        item.label === "Native Instrument IT Ambassador";
+      if (!openInSameTab) {
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
       a.innerHTML = iconSvg[item.icon] || "";
       const label = document.createElement("span");
       label.textContent = item.label;
