@@ -913,7 +913,7 @@
       downloadDescription: "Tra i download n°4 free custom maps per traktor 4 pro (compreso il vinyl brake), un estensione per google per campionare direttamente in Wav qualsiasi audio proveniente da google chrome ed il mio logo ufficiale",
       downloads: [
         { name: "Zedjay Traktor 4 Pro Maps (.zip)", file: "downloads/Zedjay Traktor 4PRO maps.zip" },
-        { name: "Google Digging.zip" },
+        { name: "Google Digging.zip", file: "downloads/Google Digging.zip" },
         { name: "Zedjay Logo.pdf (.pdf)", file: "downloads/Zedjay Logo.pdf" }
       ],
 
@@ -1505,7 +1505,7 @@
       a.href = item.url;
       const openInSameTab =
         item.url.startsWith("mailto:") ||
-        item.label === "Awesome Beats Vol.1" ||
+        item.label === "Awesome Beats" ||
         item.label === "Native Instrument IT Ambassador";
       if (!openInSameTab) {
         a.target = "_blank";
@@ -1518,7 +1518,7 @@
 
       if (item.group === "contact") {
         contactLinks.appendChild(a);
-      } else if (item.label === "Awesome Beats Vol.1") {
+      } else if (item.label === "Awesome Beats") {
         awesomeBeatsLinkBox.appendChild(a);
       } else {
         topLinks.appendChild(a);
@@ -1630,4 +1630,3 @@
   </script>
 </body>
 </html>
-```[cite: 1]
