@@ -248,12 +248,122 @@
       flex-direction:column;
       gap:clamp(8px, min(1.3vw, 1.4vh), 12px);
     }
+    .panel-header {
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      gap:8px;
+      position:relative;
+    }
     .panel-kicker {
       font-size:clamp(8px, min(1.1vw, 1.25vh), 10px);
       letter-spacing:.28em;
       text-transform:uppercase;
       color:rgba(255,255,255,.55);
     }
+    .share-btn {
+      background:transparent;
+      border:0;
+      padding:2px;
+      margin:0;
+      color:rgba(255,255,255,.72);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition:color .2s ease, transform .2s ease;
+      flex:0 0 auto;
+    }
+    .share-btn:hover,
+    .share-btn:focus-visible {
+      color:#fff;
+      transform:scale(1.12);
+      outline:none;
+    }
+    .share-btn svg {
+      width:clamp(12px, min(1.6vw, 1.8vh), 15px);
+      height:clamp(12px, min(1.6vw, 1.8vh), 15px);
+      display:block;
+      fill:none;
+      stroke:currentColor;
+      stroke-width:1.8;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    .share-menu {
+      position:fixed;
+      z-index:100000;
+      min-width:210px;
+      background:rgba(12,12,12,.96);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,.18);
+      padding:10px;
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+      box-shadow:0 12px 32px rgba(0,0,0,.65);
+    }
+    .share-menu[hidden] { display:none; }
+    .share-menu-header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:2px 6px 8px;
+      border-bottom:1px solid rgba(255,255,255,.12);
+      margin-bottom:4px;
+    }
+    .share-menu-title {
+      font-size:9px;
+      letter-spacing:.24em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.6);
+    }
+    .share-menu-close {
+      background:transparent;
+      border:0;
+      color:rgba(255,255,255,.65);
+      font-size:14px;
+      line-height:1;
+      cursor:pointer;
+      padding:0 2px;
+    }
+    .share-menu-close:hover { color:#fff; }
+    .share-menu-item {
+      background:transparent;
+      border:0;
+      color:var(--white);
+      font-family:inherit;
+      font-size:10px;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      text-align:left;
+      padding:8px 6px;
+      cursor:pointer;
+      transition:background .15s ease;
+    }
+    .share-menu-item:hover {
+      background:rgba(255,255,255,.1);
+    }
+    .share-toast {
+      position:fixed;
+      left:50%;
+      bottom:24px;
+      transform:translateX(-50%);
+      z-index:100001;
+      background:rgba(245,245,245,.95);
+      color:#050505;
+      padding:8px 16px;
+      font-size:9.5px;
+      font-weight:700;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      pointer-events:none;
+      opacity:0;
+      transition:opacity .2s ease;
+    }
+    .share-toast.is-visible { opacity:1; }
+
     .spotlight-text {
       font-size:clamp(9.5px, min(1.4vw, 1.6vh), 13px);
       line-height:1.45;
@@ -637,6 +747,19 @@
     <footer>© ZEDJAY & LA TANA · 2026 · ALL RIGHTS RESERVED</footer>
   </main>
 
+  <div id="shareMenu" class="share-menu" role="dialog" aria-label="Condividi notizia" hidden>
+    <div class="share-menu-header">
+      <span class="share-menu-title">Condividi</span>
+      <button type="button" class="share-menu-close" id="shareMenuClose" aria-label="Chiudi menu">&times;</button>
+    </div>
+    <button type="button" class="share-menu-item" data-share-action="facebook">Facebook</button>
+    <button type="button" class="share-menu-item" data-share-action="instagram">Instagram</button>
+    <button type="button" class="share-menu-item" data-share-action="tiktok">TikTok</button>
+    <button type="button" class="share-menu-item" data-share-action="copy-link">Copia link</button>
+    <button type="button" class="share-menu-item" data-share-action="copy-text">Copia testo + link</button>
+  </div>
+  <div id="shareToast" class="share-toast" role="status" aria-live="polite"></div>
+
   <script>
     const SITE_CONTENT = {
       news: [
@@ -814,7 +937,8 @@
       audio: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>',
       tool: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3 3-3-3 3-3Z"/><path d="m16 4 4 4"/></svg>',
       whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.3 8.3 0 0 1-12.3 7.3L3 20l1.3-4.4A8.3 8.3 0 1 1 20 11.5Z"/><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.4 2.4.3.2.5.2.7 0l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.6-.5.4-1.1.6-1.8.5-1.1-.2-2.4-.8-3.8-2-1.2-1-2.2-2.4-2.5-3.4-.4-1.1-.1-2.2.2-2.7Z"/></svg>',
-      mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>'
+      mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>',
+      share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l5 5-5 5"/><path d="M20 10H9a5 5 0 0 0-5 5v4"/></svg>'
     };
 
     function extractYouTubeId(url) {
@@ -850,6 +974,147 @@
       if (/^\/\//.test(trimmed)) return `https:${trimmed}`;
       return `https://${trimmed}`;
     }
+
+    /* GESTIONE CONDIVISIONE NOTIZIA IN EVIDENZA */
+    const shareMenu = document.getElementById("shareMenu");
+    const shareMenuClose = document.getElementById("shareMenuClose");
+    const shareToast = document.getElementById("shareToast");
+    let currentSharePayload = null;
+    let shareToastTimer = null;
+
+    function showShareToast(message) {
+      if (!shareToast) return;
+      shareToast.textContent = message;
+      shareToast.classList.add("is-visible");
+      window.clearTimeout(shareToastTimer);
+      shareToastTimer = window.setTimeout(() => {
+        shareToast.classList.remove("is-visible");
+      }, 2200);
+    }
+
+    function closeShareMenu() {
+      if (shareMenu) shareMenu.hidden = true;
+      currentSharePayload = null;
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+      }
+      return new Promise(resolve => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;left:-9999px;top:-9999px;";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+        document.body.removeChild(ta);
+        resolve(ok);
+      });
+    }
+
+    function buildSpotlightSharePayload(data, index) {
+      const ytId = extractYouTubeId(data.youtubeUrl);
+      const title = (data.kicker || "ZEDJAY — In evidenza").trim();
+      const description = Array.isArray(data.lines) ? data.lines.join(" ").trim() : "";
+      const externalUrl = normalizeExternalUrl(data.externalLinkUrl || data.linkUrl || data.instagramUrl || data.facebookUrl || data.youtubeUrl || "");
+      const shareUrl = externalUrl || `${window.location.origin}${window.location.pathname}#news-${index + 1}`;
+      const imageUrl = data.image
+        ? new URL(data.image, window.location.href).href
+        : (ytId
+            ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`
+            : "https://zammacco8-dev.github.io/zedjay/assets/preview.png");
+      const fullText = [title, description, shareUrl].filter(Boolean).join("\n\n");
+      return { title, description, shareUrl, imageUrl, fullText };
+    }
+
+    async function tryNativeShare(payload) {
+      if (!navigator.share) return false;
+      const shareData = {
+        title: payload.title,
+        text: payload.description ? `${payload.title} — ${payload.description}` : payload.title,
+        url: payload.shareUrl
+      };
+      if (payload.imageUrl && navigator.canShare) {
+        try {
+          const res = await fetch(payload.imageUrl, { mode: "cors" });
+          if (res.ok) {
+            const blob = await res.blob();
+            const ext = (blob.type && blob.type.split("/")[1]) || "jpg";
+            const file = new File([blob], `zedjay-news.${ext}`, { type: blob.type || "image/jpeg" });
+            if (navigator.canShare({ ...shareData, files: [file] })) {
+              shareData.files = [file];
+            }
+          }
+        } catch (_) { /* Fallback senza file allegato se CORS blocca il fetch */ }
+      }
+      try {
+        await navigator.share(shareData);
+        return true;
+      } catch (err) {
+        if (err && err.name === "AbortError") return true;
+        return false;
+      }
+    }
+
+    function openShareMenu(button, payload) {
+      currentSharePayload = payload;
+      const rect = button.getBoundingClientRect();
+      shareMenu.hidden = false;
+      const menuW = shareMenu.offsetWidth || 210;
+      const menuH = shareMenu.offsetHeight || 200;
+      const left = Math.min(Math.max(8, rect.left), window.innerWidth - menuW - 8);
+      const top = (rect.bottom + 8 + menuH <= window.innerHeight - 8)
+        ? rect.bottom + 8
+        : Math.max(8, rect.top - menuH - 8);
+      shareMenu.style.left = `${left}px`;
+      shareMenu.style.top = `${top}px`;
+    }
+
+    if (shareMenuClose) shareMenuClose.addEventListener("click", closeShareMenu);
+    if (shareMenu) {
+      shareMenu.addEventListener("click", async event => {
+        const btn = event.target.closest("[data-share-action]");
+        if (!btn || !currentSharePayload) return;
+        const action = btn.getAttribute("data-share-action");
+        const p = currentSharePayload;
+
+        if (action === "facebook") {
+          const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(p.shareUrl)}&quote=${encodeURIComponent(`${p.title}\n${p.description}`)}`;
+          window.open(fbUrl, "_blank", "noopener,noreferrer,width=640,height=600");
+          closeShareMenu();
+        } else if (action === "instagram") {
+          const ok = await copyTextToClipboard(p.fullText);
+          showShareToast(ok ? "Testo e link copiati — incolla su Instagram" : "Copia manuale richiesta");
+          window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+          closeShareMenu();
+        } else if (action === "tiktok") {
+          const ok = await copyTextToClipboard(p.fullText);
+          showShareToast(ok ? "Testo e link copiati — incolla su TikTok" : "Copia manuale richiesta");
+          window.open("https://www.tiktok.com/upload", "_blank", "noopener,noreferrer");
+          closeShareMenu();
+        } else if (action === "copy-link") {
+          const ok = await copyTextToClipboard(p.shareUrl);
+          showShareToast(ok ? "Link copiato" : "Impossibile copiare");
+          closeShareMenu();
+        } else if (action === "copy-text") {
+          const ok = await copyTextToClipboard(p.fullText);
+          showShareToast(ok ? "Testo e link copiati" : "Impossibile copiare");
+          closeShareMenu();
+        }
+      });
+    }
+
+    document.addEventListener("click", event => {
+      if (shareMenu && !shareMenu.hidden && !shareMenu.contains(event.target) && !event.target.closest(".share-btn")) {
+        closeShareMenu();
+      }
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeShareMenu();
+    });
 
     function bindPauseOnInteraction(element, onPause, onResume) {
       if (!element) return;
@@ -899,6 +1164,7 @@
       slidesData.forEach((data, index) => {
         const slide = document.createElement("div");
         slide.className = "spotlight-slide";
+        slide.id = `news-${index + 1}`;
         slide.setAttribute("role", "group");
         slide.setAttribute("aria-roledescription", "slide");
         slide.setAttribute("aria-label", `${index + 1} di ${slidesData.length}`);
@@ -906,12 +1172,33 @@
         const box = document.createElement("div");
         box.className = "panel-box";
 
+        const headerRow = document.createElement("div");
+        headerRow.className = "panel-header";
+
         if (data.kicker) {
           const kicker = document.createElement("div");
           kicker.className = "panel-kicker";
           kicker.textContent = data.kicker;
-          box.appendChild(kicker);
+          headerRow.appendChild(kicker);
         }
+
+        const shareBtn = document.createElement("button");
+        shareBtn.type = "button";
+        shareBtn.className = "share-btn";
+        shareBtn.setAttribute("aria-label", `Condividi ${data.kicker || "questa notizia"}`);
+        shareBtn.innerHTML = iconSvg.share;
+        shareBtn.addEventListener("click", async event => {
+          event.stopPropagation();
+          const payload = buildSpotlightSharePayload(data, index);
+          const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+          if (isMobile && navigator.share) {
+            const handled = await tryNativeShare(payload);
+            if (handled) return;
+          }
+          openShareMenu(shareBtn, payload);
+        });
+        headerRow.appendChild(shareBtn);
+        box.appendChild(headerRow);
 
         const ytId = extractYouTubeId(data.youtubeUrl);
         const instagramEmbed = !ytId && getSocialEmbed(data.instagramUrl, "instagram");
@@ -1167,8 +1454,6 @@
         let startIdx = Math.max(0, nextIdx - 3);
         let endIdx = Math.min(events.length, startIdx + visibleCount);
 
-        // Se siamo vicini alla fine, recupera gli eventi precedenti
-        // per mostrare comunque fino ad almeno 8 date, quando disponibili.
         startIdx = Math.max(0, endIdx - visibleCount);
 
         const visibleSlice = events.slice(startIdx, endIdx);
@@ -1247,9 +1532,9 @@
     if (SITE_CONTENT.downloads.length) {
       SITE_CONTENT.downloads.forEach(item => {
         const a = document.createElement("a");
-        a.href = item.file;
+        a.href = item.file || "#";
         a.textContent = item.name;
-        a.setAttribute("download", "");
+        if (item.file) a.setAttribute("download", "");
         downloadList.appendChild(a);
       });
     } else {
@@ -1345,3 +1630,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
