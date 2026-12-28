@@ -183,6 +183,45 @@
     }
     .hero-panel-slot { width:100%; }
 
+    /* LINK AWESOME BEATS: SOLO SCRITTA CON LINK, LEGGERMENTE PIU GRANDE + SOTTOTITOLO */
+    .catalog-link {
+      display:inline-flex;
+      align-items:flex-start;
+      gap:10px;
+      color:var(--white);
+      text-decoration:none;
+      padding:2px 0;
+      transition:opacity .2s ease;
+    }
+    .catalog-link:hover,
+    .catalog-link:focus-visible { opacity:.68; outline:none; }
+    .catalog-link svg {
+      width:20px;
+      height:20px;
+      margin-top:2px;
+      flex:0 0 20px;
+      fill:none;
+      stroke:currentColor;
+      stroke-width:1.8;
+    }
+    .catalog-link-stack {
+      display:flex;
+      flex-direction:column;
+      gap:3px;
+    }
+    .catalog-link-title {
+      font-size:clamp(13px, min(1.85vw, 2.15vh), 17.5px);
+      font-weight:700;
+      letter-spacing:.22em;
+      line-height:1.25;
+    }
+    .catalog-link-sub {
+      font-size:clamp(8.5px, min(1.1vw, 1.3vh), 10.5px);
+      letter-spacing:.18em;
+      color:rgba(255,255,255,.72);
+      line-height:1.25;
+    }
+
     /* CAROSELLO IN EVIDENZA */
     .spotlight-carousel { width:100%; min-width:0; }
     .spotlight-viewport {
@@ -831,8 +870,8 @@
             "I beats di Zedjay ascoltati e giudicati dal GOAT dell'hip hop italiano, Big Fish. Selezionato tra migliaia di candidati, riceve feedback positivo e preziosi consigli dal fondatore dei Sottotono (Ps. c'è anche il grande DJ Tsura).",
             "— Guarda il X Ep. de La Bodega di Big Fish"
           ],
-          externalLinkLabel: "",
-          externalLinkUrl: "",
+          externalLinkLabel: "ASCOLTA I BEAT NEL CATALOGO →",
+          externalLinkUrl: "https://zammacco8-dev.github.io/Awesome-Beats/",
           image: "",
           youtubeUrl: "https://youtu.be/GOAl2Pr5cAc?si=UsIoSeEwznjUPwqS"
         },
@@ -862,7 +901,7 @@
         },
         {
           enabled: true,
-          kicker: "FORMAT DI APPROFONDIMENTO TECNICO",
+          kicker: "NEW FORMAT",
           lines: [
             "Caffeina & Plugins è un format di approfondimento tecnico realizzato in collaborazione con Native Instruments. In qualità di Ambassador italiano NI, utilizzo questo spazio per divulgare contenuti dedicati al loro universo e all'intero ecosistema di plugin iZotope.",
             "- Segui la pagina Instagram."
@@ -900,7 +939,7 @@
 
       calendar: {
         enabled: true,
-        kicker: "CALENDARIO 26/27",
+        kicker: "LIVE · PONTECORVO / CASSINATE",
         CALENDAR_ID: "zammacco8@gmail.com",
         API_KEY: "AIzaSyCv1DGfHz_63ZgliKl2i8nbvTbzccv7Ijc",
         maxResults: 250,
@@ -932,7 +971,7 @@
       },
 
       links: [
-        { label: "Awesome Beats", url: "https://zammacco8-dev.github.io/Awesome-Beats/", icon: "audio" },
+        { label: "Awesome Beats", subtitle: "(catalogo beats)", url: "https://zammacco8-dev.github.io/Awesome-Beats/", icon: "audio" },
         { label: "facebook.com/gianmarcozedjay/", url: "https://www.facebook.com/gianmarcozedjay/", icon: "facebook" },
         { label: "youtube.com/zamakazedjay", url: "https://www.youtube.com/@zamakazedjay", icon: "youtube" },
         { label: "instagram.com/zamakazedjay", url: "https://www.instagram.com/zamakazedjay/", icon: "instagram" },
@@ -944,11 +983,11 @@
       ],
 
       downloadTitle: "DOWNLOAD",
-      downloadDescription: "Alcuni download utili",
+      downloadDescription: "Tra i download n°4 free custom maps per traktor 4 pro (compreso il vinyl brake), un estensione per google per campionare direttamente in Wav qualsiasi audio proveniente da google chrome ed il mio logo ufficiale",
       downloads: [
-        { name: "Zedjay Traktor 4 Pro Maps (.zip)", file: "downloads/Zedjay Traktor 4PRO maps.zip", cta: "Scarica Custom Map Traktor 4 Pro" },
-        { name: "Google Digging.zip", file: "downloads/Google Digging.zip", cta: "Scarica Estensione Chrome ZJ-2" },
-        { name: "Zedjay Logo.pdf (.pdf)", file: "downloads/Zedjay Logo.pdf", cta: "Scarica Logo Zedjay" }
+        { name: "Zedjay Traktor 4 Pro Maps (.zip)", file: "downloads/Zedjay Traktor 4PRO maps.zip", cta: "Scarica Mappe Traktor 4 Pro" },
+        { name: "Google Digging.zip", file: "downloads/Google Digging.zip", cta: "Scarica Estensione Chrome" },
+        { name: "Zedjay Logo.pdf (.pdf)", file: "downloads/Zedjay Logo.pdf", cta: "Scarica Press Kit / Logo" }
       ],
 
       galleryImages: [
@@ -1580,12 +1619,22 @@
     awesomeBeatsLinkBox.replaceChildren();
 
     SITE_CONTENT.links.forEach(item => {
+      const isCatalog = item.url.includes("Awesome-Beats");
+      if (isCatalog) {
+        const a = document.createElement("a");
+        a.className = "catalog-link";
+        a.href = item.url;
+        a.setAttribute("aria-label", "Awesome Beats (catalogo beats)");
+        a.innerHTML = `${iconSvg.audio}<span class="catalog-link-stack"><span class="catalog-link-title">${item.label}</span><span class="catalog-link-sub">${item.subtitle || "(catalogo beats)"}</span></span>`;
+        awesomeBeatsLinkBox.appendChild(a);
+        return;
+      }
+
       const a = document.createElement("a");
       a.className = "link-row";
       a.href = item.url;
       const openInSameTab =
         item.url.startsWith("mailto:") ||
-        item.label === "Awesome Beats" ||
         item.url.includes("Native-Instrument-IZotope-8-OFF");
       if (!openInSameTab) {
         a.target = "_blank";
@@ -1598,8 +1647,6 @@
 
       if (item.group === "contact") {
         contactLinks.appendChild(a);
-      } else if (item.label === "Awesome Beats") {
-        awesomeBeatsLinkBox.appendChild(a);
       } else {
         topLinks.appendChild(a);
       }
