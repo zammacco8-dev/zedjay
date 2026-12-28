@@ -71,7 +71,7 @@
           "https://www.instagram.com/la_tana_di_zedjay/",
           "https://www.instagram.com/caffeinaeplugins/",
           "https://soundcloud.com/zedjaybeatz",
-          "https://zammacco8-dev.github.io/Awesome-Beats-Vol.1/",
+          "https://zammacco8-dev.github.io/Awesome-Beats/",
           "https://zammacco8-dev.github.io/Native-Instrument-IZotope-8-OFF/"
         ]
       },
@@ -97,7 +97,7 @@
           "https://www.instagram.com/la_tana_di_zedjay/",
           "https://www.instagram.com/caffeinaeplugins/",
           "https://soundcloud.com/zedjaybeatz",
-          "https://zammacco8-dev.github.io/Awesome-Beats-Vol.1/"
+          "https://zammacco8-dev.github.io/Awesome-Beats/"
         ]
       }
     ]
@@ -149,7 +149,6 @@
       padding:clamp(24px, min(7vw, 6vh), 68px) clamp(22px,6vw,58px) 0;
     }
 
-    /* HEADER ADATTIVO: Logo + In Evidenza + Calendario impilati e fluidi */
     header {
       display:flex;
       flex-direction:column;
@@ -178,19 +177,14 @@
     .hero-panels {
       display:flex;
       flex-direction:column;
-      gap:clamp(28px, min(4vw, 3.8vh), 36px);
+      gap:clamp(24px, min(3.6vw, 3.4vh), 32px);
       width:100%;
       max-width:clamp(260px, 68vw, 540px);
     }
-    .hero-panel-slot {
-      width:100%;
-    }
+    .hero-panel-slot { width:100%; }
 
-    /* CAROSELLO IN EVIDENZA: una notizia alla volta */
-    .spotlight-carousel {
-      width:100%;
-      min-width:0;
-    }
+    /* CAROSELLO IN EVIDENZA */
+    .spotlight-carousel { width:100%; min-width:0; }
     .spotlight-viewport {
       width:100%;
       overflow-x:auto;
@@ -201,11 +195,7 @@
       overscroll-behavior-x:contain;
     }
     .spotlight-viewport::-webkit-scrollbar { display:none; }
-    .spotlight-track {
-      display:flex;
-      width:100%;
-      align-items:stretch;
-    }
+    .spotlight-track { display:flex; width:100%; align-items:stretch; }
     .spotlight-slide {
       flex:0 0 100%;
       min-width:100%;
@@ -235,10 +225,7 @@
       cursor:pointer;
       transition:background .2s ease, transform .2s ease;
     }
-    .spotlight-dot[aria-current="true"] {
-      background:#fff;
-      transform:scale(1.35);
-    }
+    .spotlight-dot[aria-current="true"] { background:#fff; transform:scale(1.35); }
 
     .panel-box {
       width:100%;
@@ -275,11 +262,7 @@
       flex:0 0 auto;
     }
     .share-btn:hover,
-    .share-btn:focus-visible {
-      color:#fff;
-      transform:scale(1.12);
-      outline:none;
-    }
+    .share-btn:focus-visible { color:#fff; transform:scale(1.12); outline:none; }
     .share-btn svg {
       width:clamp(12px, min(1.6vw, 1.8vh), 15px);
       height:clamp(12px, min(1.6vw, 1.8vh), 15px);
@@ -290,61 +273,110 @@
       stroke-linecap:round;
       stroke-linejoin:round;
     }
+
+    /* MODULO ANTEPRIMA CONDIVISIONE */
     .share-menu {
       position:fixed;
       z-index:100000;
-      min-width:210px;
-      background:rgba(12,12,12,.96);
-      backdrop-filter:blur(10px);
-      -webkit-backdrop-filter:blur(10px);
-      border:1px solid rgba(255,255,255,.18);
-      padding:10px;
+      width:min(340px, calc(100vw - 16px));
+      background:rgba(12,12,12,.97);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,.22);
+      padding:12px;
       display:flex;
       flex-direction:column;
-      gap:4px;
-      box-shadow:0 12px 32px rgba(0,0,0,.65);
+      gap:8px;
+      box-shadow:0 16px 38px rgba(0,0,0,.75);
     }
     .share-menu[hidden] { display:none; }
     .share-menu-header {
       display:flex;
       align-items:center;
       justify-content:space-between;
-      padding:2px 6px 8px;
+      padding:0 2px 8px;
       border-bottom:1px solid rgba(255,255,255,.12);
-      margin-bottom:4px;
     }
     .share-menu-title {
       font-size:9px;
       letter-spacing:.24em;
       text-transform:uppercase;
-      color:rgba(255,255,255,.6);
+      color:rgba(255,255,255,.72);
     }
     .share-menu-close {
       background:transparent;
       border:0;
       color:rgba(255,255,255,.65);
-      font-size:14px;
+      font-size:16px;
       line-height:1;
       cursor:pointer;
       padding:0 2px;
     }
     .share-menu-close:hover { color:#fff; }
+    .share-preview-card {
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      padding:8px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .share-preview-thumb {
+      width:100%;
+      aspect-ratio:16 / 9;
+      height:auto;
+      object-fit:cover;
+      background:#000;
+      border:1px solid rgba(255,255,255,.12);
+      display:block;
+    }
+    .share-preview-meta {
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .share-preview-title {
+      font-size:9.5px;
+      font-weight:700;
+      letter-spacing:.14em;
+      color:var(--white);
+      text-transform:uppercase;
+    }
+    .share-preview-desc {
+      font-size:9px;
+      line-height:1.42;
+      letter-spacing:.08em;
+      color:rgba(255,255,255,.82);
+    }
+    .share-preview-url {
+      font-size:8px;
+      letter-spacing:.06em;
+      color:rgba(255,255,255,.52);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .share-menu-actions {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:4px;
+    }
     .share-menu-item {
-      background:transparent;
-      border:0;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.1);
       color:var(--white);
       font-family:inherit;
-      font-size:10px;
-      letter-spacing:.2em;
+      font-size:9px;
+      letter-spacing:.16em;
       text-transform:uppercase;
       text-align:left;
-      padding:8px 6px;
+      padding:8px 8px;
       cursor:pointer;
       transition:background .15s ease;
     }
-    .share-menu-item:hover {
-      background:rgba(255,255,255,.1);
-    }
+    .share-menu-item--wide { grid-column:1 / -1; }
+    .share-menu-item:hover { background:rgba(255,255,255,.14); }
     .share-toast {
       position:fixed;
       left:50%;
@@ -411,12 +443,8 @@
       border:0;
     }
 
-    /* CALENDARIO ADATTIVO SOTTO IN EVIDENZA */
-    .calendar-list {
-      display:flex;
-      flex-direction:column;
-      gap:clamp(6px, min(1vw, 1.1vh), 9px);
-    }
+    /* CALENDARIO */
+    .calendar-list { display:flex; flex-direction:column; gap:clamp(6px, min(1vw, 1.1vh), 9px); }
     .cal-item {
       display:flex;
       flex-direction:row;
@@ -425,18 +453,8 @@
       line-height:1.38;
       letter-spacing:.14em;
     }
-    .cal-day {
-      flex:0 0 auto;
-      font-size:clamp(8.5px, min(1.15vw, 1.35vh), 11px);
-      text-transform:uppercase;
-      color:rgba(255,255,255,.72);
-    }
-    .cal-date {
-      flex:0 0 auto;
-      font-size:clamp(9.5px, min(1.35vw, 1.55vh), 12.5px);
-      font-weight:700;
-      color:var(--white);
-    }
+    .cal-day { flex:0 0 auto; font-size:clamp(8.5px, min(1.15vw, 1.35vh), 11px); text-transform:uppercase; color:rgba(255,255,255,.72); }
+    .cal-date { flex:0 0 auto; font-size:clamp(9.5px, min(1.35vw, 1.55vh), 12.5px); font-weight:700; color:var(--white); }
     .cal-note {
       flex:1 1 auto;
       min-width:0;
@@ -446,56 +464,74 @@
       overflow:hidden;
       text-overflow:ellipsis;
     }
-    .cal-item.is-next .cal-day {
-      color:rgba(255,255,255,.95);
-    }
-    .cal-item.is-next .cal-date {
-      font-size:clamp(10px, min(1.45vw, 1.65vh), 13.5px);
-      font-weight:800;
-      color:#ffffff;
-    }
-    .cal-item.is-next .cal-note {
-      color:#ffffff;
-      font-weight:700;
-    }
-    .calendar-detail {
-      font-size:clamp(8.5px, min(1.15vw, 1.35vh), 11px);
-      line-height:1.38;
-      letter-spacing:.12em;
-      color:rgba(255,255,255,.62);
-      overflow-wrap:anywhere;
-    }
+    .cal-item.is-next .cal-day { color:rgba(255,255,255,.95); }
+    .cal-item.is-next .cal-date { font-size:clamp(10px, min(1.45vw, 1.65vh), 13.5px); font-weight:800; color:#ffffff; }
+    .cal-item.is-next .cal-note { color:#ffffff; font-weight:700; }
 
-    /* LINK SOCIAL IN ALTO (sopra Biografia) */
+    /* LINK SOCIAL IN ALTO */
     .top-links {
-      margin:clamp(28px, min(5vw, 5vh), 64px) 0 clamp(44px, min(7vw, 7vh), 88px);
+      margin:clamp(28px, min(5vw, 5vh), 64px) 0 clamp(32px, min(5vw, 5vh), 60px);
       display:flex;
       flex-direction:column;
       gap:clamp(11px, min(1.6vw, 1.8vh), 16px);
     }
 
-    /* BIOGRAFIA E VISIONE */
-    .intro {
-      font-size:clamp(10px, min(1.55vw, 1.8vh), 14px);
-      line-height:1.45;
-      text-align:justify;
-      color:var(--muted);
-      margin:0 0 clamp(48px, min(7.5vw, 7.5vh), 96px);
+    /* SEZIONI COLLASSABILI (BIOGRAFIA & VISIONE) */
+    .section-title {
+      margin:0;
+      color:var(--white);
+      font-size:clamp(11px, min(1.6vw, 1.8vh), 15px);
+      line-height:1.25;
+      font-weight:700;
+      letter-spacing:.3em;
+      text-transform:uppercase;
     }
-    .intro p { margin:0 0 clamp(14px, min(2.2vw, 2.2vh), 22px); }
+    .accordion-trigger {
+      width:100%;
+      background:transparent;
+      border:0;
+      border-bottom:1px solid rgba(255,255,255,.22);
+      padding:0 0 10px;
+      color:var(--white);
+      font-family:inherit;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      cursor:pointer;
+      text-align:left;
+      transition:border-color .2s ease, opacity .2s ease;
+    }
+    .accordion-trigger:hover,
+    .accordion-trigger:focus-visible { border-bottom-color:rgba(255,255,255,.75); outline:none; }
+    .accordion-indicator {
+      font-size:14px;
+      letter-spacing:0;
+      color:rgba(255,255,255,.72);
+      transition:transform .2s ease;
+    }
+    .accordion-panel {
+      padding-top:clamp(14px, min(2vw, 2vh), 20px);
+    }
+    .accordion-panel[hidden] { display:none; }
 
+    .profile-stack {
+      display:flex;
+      flex-direction:column;
+      gap:clamp(22px, min(3.4vw, 3.4vh), 34px);
+      margin:0 0 clamp(24px, min(4vw, 4vh), 44px);
+    }
+    .intro,
     .story {
-      margin:clamp(48px, min(7.5vw, 7.5vh), 96px) 0 clamp(44px, min(7vw, 7vh), 88px);
-    }
-    .story p {
       font-size:clamp(10px, min(1.55vw, 1.8vh), 14px);
       line-height:1.45;
       text-align:justify;
-      margin:0 0 clamp(14px, min(2.2vw, 2.2vh), 22px);
       color:var(--muted);
+      margin:0;
     }
+    .intro p,
+    .story p { margin:0 0 clamp(14px, min(2.2vw, 2.2vh), 22px); }
 
-    /* CONTATTI DIRETTI IN BASSO (WhatsApp & Email) */
+    /* CONTATTI DIRETTI */
     .links {
       margin:clamp(85px, min(28vw, 22vh), 290px) 0 clamp(36px, min(6vw, 6vh), 72px);
       display:flex;
@@ -572,27 +608,29 @@
       letter-spacing:.19em;
     }
     .download-list { display:flex; flex-direction:column; gap:clamp(11px, 1.8vh, 16px); }
+    .download-item {
+      display:flex;
+      flex-direction:column;
+      gap:3px;
+    }
     .download-list a { color:white; text-decoration:none; font-size:clamp(10px, min(1.3vw, 1.5vh), 12px); overflow-wrap:anywhere; }
     .download-list a:hover { text-decoration:underline; }
-
-    .section-title {
-      margin:0 0 clamp(14px, min(2.4vw, 2.4vh), 24px);
-      color:var(--white);
-      font-size:clamp(11px, min(1.6vw, 1.8vh), 15px);
-      line-height:1.25;
-      font-weight:700;
-      letter-spacing:.3em;
+    .download-cta-hint {
+      font-size:8.5px;
+      letter-spacing:.16em;
+      color:rgba(255,255,255,.58);
       text-transform:uppercase;
     }
+
     .extra-sections { display:flex; flex-direction:column; gap:clamp(48px, min(7.5vw, 7.5vh), 96px); margin-top:clamp(44px, min(7vw, 7vh), 84px); }
     .extra-text-section { margin:0; color:var(--muted); font-size:clamp(10px, min(1.55vw, 1.8vh), 14px); line-height:1.45; text-align:justify; }
     .extra-text-section p { margin:0 0 1.1em; }
 
-    /* GALLERY TRA BIOGRAFIA E VISIONE */
+    /* GALLERY */
     .gallery-strip {
       width:100vw; position:relative; left:50%; transform:translateX(-50%);
       overflow:hidden;
-      margin:clamp(54px, min(8vw, 8.5vh), 104px) 0;
+      margin:clamp(36px, min(6vw, 6.5vh), 76px) 0 clamp(44px, min(7vw, 7vh), 88px);
       height:clamp(105px, min(19vw, 25vh), 250px);
     }
     .gallery-track {
@@ -663,11 +701,7 @@
       justify-content:center;
       transition:opacity .8s ease, visibility .8s ease;
     }
-    #enter-overlay.hidden {
-      opacity:0;
-      visibility:hidden;
-      pointer-events:none;
-    }
+    #enter-overlay.hidden { opacity:0; visibility:hidden; pointer-events:none; }
     #enter-btn {
       background:transparent;
       border:0;
@@ -681,10 +715,7 @@
       padding:20px 28px;
       transition:color .3s ease, letter-spacing .3s ease;
     }
-    #enter-btn:hover {
-      color:#ffffff;
-      letter-spacing:.58em;
-    }
+    #enter-btn:hover { color:#ffffff; letter-spacing:.58em; }
   </style>
 </head>
 <body>
@@ -703,37 +734,37 @@
       <div class="ticker-track" id="tickerTrack"></div>
     </div>
 
-    <!-- 2. HEADER: LOGO + IN EVIDENZA + CALENDARIO IMPILATI E ADATTIVI -->
+    <!-- 2. HEADER: LOGO + CATALOGO BEAT + IN EVIDENZA + CALENDARIO -->
     <header>
       <img class="brand-logo" id="brandLogo" src="assets/logo.png" alt="Logo ZEDJAY — Gianmarco Tomei Beatmaker e Music Producer"
            onerror="this.hidden=true;document.getElementById('brandFallback').hidden=false">
       <h1 class="brand-fallback" id="brandFallback" hidden>ZEDJAY</h1>
 
       <div class="hero-panels">
+        <div class="hero-panel-slot" id="awesomeBeatsLinkBox" aria-label="Catalogo Beats"></div>
         <div class="hero-panel-slot" id="spotlightBox" aria-label="In evidenza"></div>
-        <div class="hero-panel-slot" id="awesomeBeatsLinkBox" aria-label="Awesome Beats"></div>
         <div class="hero-panel-slot" id="calendarBox" aria-label="Calendario"></div>
       </div>
     </header>
 
-    <!-- 3. LINK SOCIAL E PROGETTI (sopra la biografia) -->
+    <!-- 3. LINK SOCIAL E PROGETTI -->
     <nav class="top-links" id="topLinks" aria-label="Social e Progetti"></nav>
 
-    <!-- 4. BIOGRAFIA -->
-    <section class="intro text-section" id="bioSection" aria-label="Biografia"></section>
+    <!-- 4. BIOGRAFIA E VISIONE (ENTRAMBI SOPRA LA GALLERIA) -->
+    <div class="profile-stack">
+      <section class="intro text-section" id="bioSection" aria-label="Biografia"></section>
+      <section class="story text-section" id="visionSection" aria-label="Visione"></section>
+    </div>
 
-    <!-- 5. GALLERIA SCORREVOLE (tra Biografia e Visione) -->
+    <!-- 5. GALLERIA SCORREVOLE -->
     <section class="gallery-strip" id="gallerySection" aria-label="Gallery immagini">
       <div class="gallery-track" id="galleryTrack"></div>
     </section>
 
-    <!-- 6. VISIONE -->
-    <section class="story text-section" id="visionSection" aria-label="Visione"></section>
-
-    <!-- 7. CONTATTI DIRETTI (WhatsApp ed Email nella loro posizione) -->
+    <!-- 6. CONTATTI DIRETTI -->
     <nav class="links" id="contactLinks" aria-label="Contatti diretti"></nav>
 
-    <!-- 8. DOWNLOAD -->
+    <!-- 7. DOWNLOAD -->
     <section class="downloads" aria-label="Download">
       <div class="downloads-head">
         <h2 id="downloadsTitle">DOWNLOAD</h2>
@@ -747,20 +778,36 @@
     <footer>© ZEDJAY & LA TANA · 2026 · ALL RIGHTS RESERVED</footer>
   </main>
 
-  <div id="shareMenu" class="share-menu" role="dialog" aria-label="Condividi notizia" hidden>
+  <div id="shareMenu" class="share-menu" role="dialog" aria-label="Anteprima e condivisione notizia" hidden>
     <div class="share-menu-header">
-      <span class="share-menu-title">Condividi</span>
+      <span class="share-menu-title">Anteprima Condivisione</span>
       <button type="button" class="share-menu-close" id="shareMenuClose" aria-label="Chiudi menu">&times;</button>
     </div>
-    <button type="button" class="share-menu-item" data-share-action="facebook">Facebook</button>
-    <button type="button" class="share-menu-item" data-share-action="instagram">Instagram</button>
-    <button type="button" class="share-menu-item" data-share-action="tiktok">TikTok</button>
-    <button type="button" class="share-menu-item" data-share-action="copy-link">Copia link</button>
-    <button type="button" class="share-menu-item" data-share-action="copy-text">Copia testo + link</button>
+    <div class="share-preview-card">
+      <img id="sharePreviewThumb" class="share-preview-thumb" src="" alt="">
+      <div class="share-preview-meta">
+        <div id="sharePreviewTitle" class="share-preview-title"></div>
+        <div id="sharePreviewDesc" class="share-preview-desc"></div>
+        <div id="sharePreviewUrl" class="share-preview-url"></div>
+      </div>
+    </div>
+    <div class="share-menu-actions">
+      <button type="button" class="share-menu-item" data-share-action="whatsapp">WhatsApp</button>
+      <button type="button" class="share-menu-item" data-share-action="telegram">Telegram</button>
+      <button type="button" class="share-menu-item" data-share-action="facebook">Facebook</button>
+      <button type="button" class="share-menu-item" data-share-action="x">X / Twitter</button>
+      <button type="button" class="share-menu-item" data-share-action="instagram">Instagram</button>
+      <button type="button" class="share-menu-item" data-share-action="tiktok">TikTok</button>
+      <button type="button" class="share-menu-item" data-share-action="copy-link">Copia link sito</button>
+      <button type="button" class="share-menu-item" data-share-action="copy-text">Copia anteprima</button>
+      <button type="button" class="share-menu-item share-menu-item--wide" data-share-action="native">Condivisione di sistema (App / Social)</button>
+    </div>
   </div>
   <div id="shareToast" class="share-toast" role="status" aria-live="polite"></div>
 
   <script>
+    const PORTAL_BASE_URL = "https://zammacco8-dev.github.io/zedjay/";
+
     const SITE_CONTENT = {
       news: [
         "PRESTO FUORI NUOVA MUSICA",
@@ -772,25 +819,10 @@
         "SEGUI CAFFEINA&PLUGINS, IL MIO FORMAT DI APPROFONDIMENTO TECNICO IN COLLABORAZIONE CON NATIVE INSTRUMENT",
         "PRESTO NUOVI CONTENUTI PER NATIVE INSTRUMENT E IZOTOPE",
         "COLLABORAZIONE OLTREOCEANO IN ARRIVO",
-        "ASCOLTA AWESOME BEATS VOL.1 DAL LINK QUI SOTTO",
+        "ASCOLTA AWESOME BEATS DAL CATALOGO QUI SOTTO",
         "PASSA NELLA TANA: CUCINIAMO INSIEME UN PIATTO ORIGINALE"
       ],
 
-      /*
-       * IN EVIDENZA — MODIFICA QUI LE 6 NOTIZIE
-       * Ogni oggetto è una slide indipendente.
-       * Per ogni notizia puoi usare:
-       * - kicker: etichetta sopra il contenuto
-       * - lines: una o più righe di testo
-       * - youtubeUrl: link YouTube (facoltativo)
-       * - instagramUrl: link a un post/reel Instagram pubblico (facoltativo)
-       * - facebookUrl: link a un post/video Facebook pubblico (facoltativo)
-       * - image: percorso immagine, ad es. "assets/news/foto.jpg" (facoltativo)
-       * - externalLinkLabel e externalLinkUrl (oppure linkLabel e linkUrl): link esterno collegato che compare subito sotto il testo (facoltativi)
-       * Puoi usare video, immagine o anche solo testo.
-       * Se inserisci un video social/YouTube e un'immagine, viene mostrato prima il video.
-       * I contenuti social devono essere pubblici e consentire l'incorporamento.
-       */
       spotlights: [
         {
           enabled: true,
@@ -799,8 +831,8 @@
             "I beats di Zedjay ascoltati e giudicati dal GOAT dell'hip hop italiano, Big Fish. Selezionato tra migliaia di candidati, riceve feedback positivo e preziosi consigli dal fondatore dei Sottotono (Ps. c'è anche il grande DJ Tsura).",
             "— Guarda il X Ep. de La Bodega di Big Fish"
           ],
-          externalLinkLabel: "",
-          externalLinkUrl: "",
+          externalLinkLabel: "ASCOLTA I BEAT NEL CATALOGO →",
+          externalLinkUrl: "https://zammacco8-dev.github.io/Awesome-Beats/",
           image: "",
           youtubeUrl: "https://youtu.be/GOAl2Pr5cAc?si=UsIoSeEwznjUPwqS"
         },
@@ -808,11 +840,11 @@
           enabled: true,
           kicker: "ZEDJAY PORTAL",
           lines: [
-            "È online il mio nuovo portale: un'evoluzione dei vecchi siti, Linktree e cataloghi online. Dentro trovi il catalogo di Beats, le prossime date, i collegamenti network e novità sul mio universo artistico e sulle vicende del mio spot creativo, La Tana. Il link sarà in tutte le bio dei miei canali social e tra qualche giorno sarà indicizzato anche su Google.",
-            "— Beats sempre freschi e notizie altamente underground."
+            "È online il mio nuovo portale: un'evoluzione dei vecchi siti, Linktree e cataloghi online. Dentro trovi il catalogo di Beats, le prossime date, i collegamenti network e novità sul mio universo artistico e sulle vicende del mio spot creativo, La Tana.",
+            "— Pontecorvo · Cassinate · Lazio — Beats sempre freschi e notizie altamente underground."
           ],
-          externalLinkLabel: "",
-          externalLinkUrl: "",
+          externalLinkLabel: "APRI CATALOGO AWESOME BEATS →",
+          externalLinkUrl: "https://zammacco8-dev.github.io/Awesome-Beats/",
           image: "https://zammacco8-dev.github.io/zedjay/assets/preview.png",
           youtubeUrl: ""
         },
@@ -835,7 +867,7 @@
             "Caffeina & Plugins è un format di approfondimento tecnico realizzato in collaborazione con Native Instruments. In qualità di Ambassador italiano NI, utilizzo questo spazio per divulgare contenuti dedicati al loro universo e all'intero ecosistema di plugin iZotope.",
             "- Segui la pagina Instagram."
           ],
-          externalLinkLabel: "",
+          externalLinkLabel: "APRI CAFFEINA & PLUGINS →",
           externalLinkUrl: "https://www.instagram.com/caffeinaeplugins/",
           image: "https://zammacco8-dev.github.io/zedjay/assets/evidenza4.png",
           youtubeUrl: ""
@@ -844,11 +876,11 @@
           enabled: true,
           kicker: "CATALOGO",
           lines: [
-            "Awesome Beats è il mio nuovo catalogo di beat pensato per essere ascoltato con più leggerezza, oltre i soliti cloud. I miei beats migliori (tutelati con licenza Soundreef) sono nel primo link qui sotto.",
+            "Awesome Beats è il mio nuovo catalogo di beat pensato per essere ascoltato con più leggerezza, oltre i soliti cloud. I miei beats migliori (tutelati con licenza Soundreef) sono nel catalogo qui sopra.",
             "- Ascoltali tutti, e se sei un drago rappaci sopra e mandami un provino: poi insieme facciamo un masterpiece."
           ],
-          externalLinkLabel: "",
-          externalLinkUrl: "",
+          externalLinkLabel: "VAI AL CATALOGO BEAT →",
+          externalLinkUrl: "https://zammacco8-dev.github.io/Awesome-Beats/",
           image: "https://zammacco8-dev.github.io/zedjay/assets/evidenza3.png",
           youtubeUrl: ""
         },
@@ -856,11 +888,11 @@
           enabled: true,
           kicker: "ZEDJAY x NATIVE INSTRUMENT",
           lines: [
-            "Sconto 8% su Native Instruments, iZotope e Plugin Alliance. Qui trovi il mio link referral ufficiale: accedi subito all'8% di sconto su tutto l'hardware e il software di Native Instruments, iZotope e Plugin Alliance. Clicca, scegli la tua attrezzatura o i tuoi plugin e risparmia direttamente sul carrello.",
-            "- Ottieni l'8% di sconto su tutto l'hardware e il software Native Instruments, iZotope e Plugin Alliance passando dall'ultimo link nel tree in basso."
+            "Sconto 8% su Native Instruments, iZotope e Plugin Alliance. Qui trovi il mio link referral ufficiale: accedi subito all'8% di sconto su tutto l'hardware e il software di Native Instruments, iZotope e Plugin Alliance.",
+            "- Clicca, scegli la tua attrezzatura o i tuoi plugin e risparmia direttamente sul carrello."
           ],
-          externalLinkLabel: "",
-          externalLinkUrl: "",
+          externalLinkLabel: "ATTIVA SCONTO 8% NI & IZOTOPE →",
+          externalLinkUrl: "https://zammacco8-dev.github.io/Native-Instrument-IZotope-8-OFF/",
           image: "https://zammacco8-dev.github.io/zedjay/assets/evidenza6.png",
           youtubeUrl: ""
         }
@@ -868,7 +900,7 @@
 
       calendar: {
         enabled: true,
-        kicker: "LIVE",
+        kicker: "LIVE · PONTECORVO / CASSINATE",
         CALENDAR_ID: "zammacco8@gmail.com",
         API_KEY: "AIzaSyCv1DGfHz_63ZgliKl2i8nbvTbzccv7Ijc",
         maxResults: 250,
@@ -879,6 +911,7 @@
 
       biography: {
         title: "BIOGRAFIA",
+        defaultOpen: false,
         paragraphs: [
           "Gianmarco Tomei, aka ZEDJAY (Zam aka Zedjay / Zed), inizia con la chitarra elettrica a 14 anni e suona dal vivo per oltre un decennio in tribute band rock e metal in tutto il cassinate, scegliendo di non pubblicare inediti per il calo del rock nel mercato attuale",
           "Negli ultimi anni si dedica al beatmaking Hip Hop tramite crate digging, campionamento da vinile e strumenti reali, fondendo hip hop classico, rave, sonorità cinematografiche, G-Funk, Boom Bap e Lo-Fi. DJ nei club, integra nei set e nelle produzioni finger drumming e chitarra; nel 2026 viene selezionato tra migliaia di candidati per La Bodega di Big Fish",
@@ -891,6 +924,7 @@
 
       vision: {
         title: "VISIONE",
+        defaultOpen: false,
         paragraphs: [
           "La mia ricerca musicale si fonda sulla caccia ossessiva a suoni caldi, analogici e ricchi di materia o sample originali di strumenti suonati da me o da amici musicisti. Il punto di partenza è sempre la materia prima dei vinili e il crate digging: scavare tra le frequenze del passato per rievocare vecchie atmosfere e testualizzarle in chiave puramente moderna tra Boom Bap, Lo-Fi e G-Funk.",
           "Non mi interessa la semplice nostalgia, ma la creazione di una vera e propria “prolunga sensoriale”: un ponte sonoro e fisico tra l'impronta organica dello strumento, la vibrazione del campionamento e le possibilità dell'era digitale. Questa visione converge verso un unico obiettivo: custodire la realizzazione di un grande masterpiece, un'opera d'insieme capace di fondere hip hop, matrici rock, influenze rave e suggestioni cinematografiche in un linguaggio fluido, radicato nel passato ma proiettato verso il futuro."
@@ -904,7 +938,7 @@
         { label: "instagram.com/zamakazedjay", url: "https://www.instagram.com/zamakazedjay/", icon: "instagram" },
         { label: "instagram.com/la_tana_di_zedjay", url: "https://www.instagram.com/la_tana_di_zedjay/", icon: "instagram" },
         { label: "instagram.com/caffeinaeplugins/", url: "https://www.instagram.com/caffeinaeplugins/", icon: "instagram" },
-        { label: "Native Instrument IT Ambassador", url: "https://zammacco8-dev.github.io/Native-Instrument-IZotope-8-OFF/", icon: "tool" },
+        { label: "Native Instrument IT Ambassador (8% OFF)", url: "https://zammacco8-dev.github.io/Native-Instrument-IZotope-8-OFF/", icon: "tool" },
         { label: "wa.me/393806815558", url: "https://wa.me/393806815558", icon: "whatsapp", group: "contact" },
         { label: "zammacco8@gmail.com", url: "mailto:zammacco8@gmail.com", icon: "mail", group: "contact" }
       ],
@@ -912,9 +946,9 @@
       downloadTitle: "DOWNLOAD",
       downloadDescription: "Tra i download n°4 free custom maps per traktor 4 pro (compreso il vinyl brake), un estensione per google per campionare direttamente in Wav qualsiasi audio proveniente da google chrome ed il mio logo ufficiale",
       downloads: [
-        { name: "Zedjay Traktor 4 Pro Maps (.zip)", file: "downloads/Zedjay Traktor 4PRO maps.zip" },
-        { name: "Google Digging.zip", file: "downloads/Google Digging.zip" },
-        { name: "Zedjay Logo.pdf (.pdf)", file: "downloads/Zedjay Logo.pdf" }
+        { name: "Zedjay Traktor 4 Pro Maps (.zip)", file: "downloads/Zedjay Traktor 4PRO maps.zip", cta: "Scarica Mappe Traktor 4 Pro" },
+        { name: "Google Digging.zip", file: "downloads/Google Digging.zip", cta: "Scarica Estensione Chrome" },
+        { name: "Zedjay Logo.pdf (.pdf)", file: "downloads/Zedjay Logo.pdf", cta: "Scarica Press Kit / Logo" }
       ],
 
       galleryImages: [
@@ -963,7 +997,7 @@
           const plugin = isVideo ? "video" : "post";
           return `https://www.facebook.com/plugins/${plugin}.php?href=${encodeURIComponent(parsed.href)}&show_text=false&width=500`;
         }
-      } catch (_) { /* URL non valida: resta disponibile il link esterno */ }
+      } catch (_) {}
       return null;
     }
 
@@ -975,10 +1009,14 @@
       return `https://${trimmed}`;
     }
 
-    /* GESTIONE CONDIVISIONE NOTIZIA IN EVIDENZA */
+    /* CONDIVISIONE CON ANTEPRIMA (IMMAGINE + DESCRIZIONE + RITORNO SUL PORTALE) */
     const shareMenu = document.getElementById("shareMenu");
     const shareMenuClose = document.getElementById("shareMenuClose");
     const shareToast = document.getElementById("shareToast");
+    const sharePreviewThumb = document.getElementById("sharePreviewThumb");
+    const sharePreviewTitle = document.getElementById("sharePreviewTitle");
+    const sharePreviewDesc = document.getElementById("sharePreviewDesc");
+    const sharePreviewUrl = document.getElementById("sharePreviewUrl");
     let currentSharePayload = null;
     let shareToastTimer = null;
 
@@ -987,9 +1025,7 @@
       shareToast.textContent = message;
       shareToast.classList.add("is-visible");
       window.clearTimeout(shareToastTimer);
-      shareToastTimer = window.setTimeout(() => {
-        shareToast.classList.remove("is-visible");
-      }, 2200);
+      shareToastTimer = window.setTimeout(() => shareToast.classList.remove("is-visible"), 2200);
     }
 
     function closeShareMenu() {
@@ -1019,15 +1055,28 @@
       const ytId = extractYouTubeId(data.youtubeUrl);
       const title = (data.kicker || "ZEDJAY — In evidenza").trim();
       const description = Array.isArray(data.lines) ? data.lines.join(" ").trim() : "";
-      const externalUrl = normalizeExternalUrl(data.externalLinkUrl || data.linkUrl || data.instagramUrl || data.facebookUrl || data.youtubeUrl || "");
-      const shareUrl = externalUrl || `${window.location.origin}${window.location.pathname}#news-${index + 1}`;
+      const portalReturnUrl = `${PORTAL_BASE_URL}#news-${index + 1}`;
       const imageUrl = data.image
-        ? new URL(data.image, window.location.href).href
+        ? new URL(data.image, PORTAL_BASE_URL).href
         : (ytId
             ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`
-            : "https://zammacco8-dev.github.io/zedjay/assets/preview.png");
-      const fullText = [title, description, shareUrl].filter(Boolean).join("\n\n");
-      return { title, description, shareUrl, imageUrl, fullText };
+            : `${PORTAL_BASE_URL}assets/preview.png`);
+      const previewText = `${title}\n${description}\n${imageUrl}\n${portalReturnUrl}`.trim();
+      return { title, description, shareUrl: portalReturnUrl, imageUrl, fullText: previewText };
+    }
+
+    async function fetchShareImageFile(imageUrl) {
+      if (!imageUrl || !navigator.canShare) return null;
+      try {
+        const res = await fetch(imageUrl, { mode: "cors" });
+        if (!res.ok) return null;
+        const blob = await res.blob();
+        const ext = (blob.type && blob.type.split("/")[1]) || "jpg";
+        const file = new File([blob], `zedjay-news.${ext}`, { type: blob.type || "image/jpeg" });
+        return navigator.canShare({ files: [file] }) ? file : null;
+      } catch (_) {
+        return null;
+      }
     }
 
     async function tryNativeShare(payload) {
@@ -1037,18 +1086,17 @@
         text: payload.description ? `${payload.title} — ${payload.description}` : payload.title,
         url: payload.shareUrl
       };
-      if (payload.imageUrl && navigator.canShare) {
-        try {
-          const res = await fetch(payload.imageUrl, { mode: "cors" });
-          if (res.ok) {
-            const blob = await res.blob();
-            const ext = (blob.type && blob.type.split("/")[1]) || "jpg";
-            const file = new File([blob], `zedjay-news.${ext}`, { type: blob.type || "image/jpeg" });
-            if (navigator.canShare({ ...shareData, files: [file] })) {
-              shareData.files = [file];
-            }
+      const file = await fetchShareImageFile(payload.imageUrl);
+      if (file) {
+        const withFile = { ...shareData, files: [file] };
+        if (!navigator.canShare || navigator.canShare(withFile)) {
+          try {
+            await navigator.share(withFile);
+            return true;
+          } catch (err) {
+            if (err && err.name === "AbortError") return true;
           }
-        } catch (_) { /* Fallback senza file allegato se CORS blocca il fetch */ }
+        }
       }
       try {
         await navigator.share(shareData);
@@ -1061,10 +1109,16 @@
 
     function openShareMenu(button, payload) {
       currentSharePayload = payload;
+      sharePreviewThumb.src = payload.imageUrl;
+      sharePreviewThumb.alt = payload.title;
+      sharePreviewTitle.textContent = payload.title;
+      sharePreviewDesc.textContent = payload.description;
+      sharePreviewUrl.textContent = payload.shareUrl;
+
       const rect = button.getBoundingClientRect();
       shareMenu.hidden = false;
-      const menuW = shareMenu.offsetWidth || 210;
-      const menuH = shareMenu.offsetHeight || 200;
+      const menuW = shareMenu.offsetWidth || 340;
+      const menuH = shareMenu.offsetHeight || 360;
       const left = Math.min(Math.max(8, rect.left), window.innerWidth - menuW - 8);
       const top = (rect.bottom + 8 + menuH <= window.innerHeight - 8)
         ? rect.bottom + 8
@@ -1080,28 +1134,45 @@
         if (!btn || !currentSharePayload) return;
         const action = btn.getAttribute("data-share-action");
         const p = currentSharePayload;
+        const shareMessage = `${p.title}\n${p.description}\n${p.imageUrl}`;
 
-        if (action === "facebook") {
-          const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(p.shareUrl)}&quote=${encodeURIComponent(`${p.title}\n${p.description}`)}`;
+        if (action === "whatsapp") {
+          window.open(`https://wa.me/?text=${encodeURIComponent(`${shareMessage}\n${p.shareUrl}`)}`, "_blank", "noopener,noreferrer");
+          closeShareMenu();
+        } else if (action === "telegram") {
+          window.open(`https://t.me/share/url?url=${encodeURIComponent(p.shareUrl)}&text=${encodeURIComponent(shareMessage)}`, "_blank", "noopener,noreferrer");
+          closeShareMenu();
+        } else if (action === "facebook") {
+          const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(p.shareUrl)}&quote=${encodeURIComponent(shareMessage)}`;
           window.open(fbUrl, "_blank", "noopener,noreferrer,width=640,height=600");
+          closeShareMenu();
+        } else if (action === "x") {
+          window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(p.shareUrl)}&text=${encodeURIComponent(`${p.title} — ${p.description}`)}`, "_blank", "noopener,noreferrer,width=600,height=460");
           closeShareMenu();
         } else if (action === "instagram") {
           const ok = await copyTextToClipboard(p.fullText);
-          showShareToast(ok ? "Testo e link copiati — incolla su Instagram" : "Copia manuale richiesta");
+          showShareToast(ok ? "Immagine, descrizione e link copiati per Instagram" : "Copia manuale richiesta");
           window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
           closeShareMenu();
         } else if (action === "tiktok") {
           const ok = await copyTextToClipboard(p.fullText);
-          showShareToast(ok ? "Testo e link copiati — incolla su TikTok" : "Copia manuale richiesta");
+          showShareToast(ok ? "Immagine, descrizione e link copiati per TikTok" : "Copia manuale richiesta");
           window.open("https://www.tiktok.com/upload", "_blank", "noopener,noreferrer");
           closeShareMenu();
         } else if (action === "copy-link") {
           const ok = await copyTextToClipboard(p.shareUrl);
-          showShareToast(ok ? "Link copiato" : "Impossibile copiare");
+          showShareToast(ok ? "Link del portale copiato" : "Impossibile copiare");
           closeShareMenu();
         } else if (action === "copy-text") {
           const ok = await copyTextToClipboard(p.fullText);
-          showShareToast(ok ? "Testo e link copiati" : "Impossibile copiare");
+          showShareToast(ok ? "Immagine, descrizione e link copiati" : "Impossibile copiare");
+          closeShareMenu();
+        } else if (action === "native") {
+          const ok = await tryNativeShare(p);
+          if (!ok) {
+            const copied = await copyTextToClipboard(p.fullText);
+            showShareToast(copied ? "Anteprima copiata per condivisione manuale" : "Condivisione non supportata");
+          }
           closeShareMenu();
         }
       });
@@ -1187,14 +1258,9 @@
         shareBtn.className = "share-btn";
         shareBtn.setAttribute("aria-label", `Condividi ${data.kicker || "questa notizia"}`);
         shareBtn.innerHTML = iconSvg.share;
-        shareBtn.addEventListener("click", async event => {
+        shareBtn.addEventListener("click", event => {
           event.stopPropagation();
           const payload = buildSpotlightSharePayload(data, index);
-          const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-          if (isMobile && navigator.share) {
-            const handled = await tryNativeShare(payload);
-            if (handled) return;
-          }
           openShareMenu(shareBtn, payload);
         });
         headerRow.appendChild(shareBtn);
@@ -1327,10 +1393,7 @@
             scheduleNextSlide();
           }, 5000);
         };
-        bindPauseOnInteraction(carousel,
-          () => window.clearTimeout(spotlightTimer),
-          scheduleNextSlide
-        );
+        bindPauseOnInteraction(carousel, () => window.clearTimeout(spotlightTimer), scheduleNextSlide);
         scheduleNextSlide();
       } else {
         bindPauseOnInteraction(carousel);
@@ -1386,10 +1449,7 @@
           return { events: normalizeCalendarEvents(cfg.fallbackEvents || []), status: msg };
         }
         const normalized = normalizeCalendarEvents(data.items || []);
-        return {
-          events: normalized,
-          status: normalized.length ? "" : "Nessuna data dal 2026"
-        };
+        return { events: normalized, status: normalized.length ? "" : "Nessuna data dal 2026" };
       } catch {
         return { events: normalizeCalendarEvents(cfg.fallbackEvents || []), status: "Connessione calendario non riuscita" };
       }
@@ -1413,9 +1473,7 @@
 
       const list = document.createElement("div");
       list.className = "calendar-list";
-
       box.appendChild(list);
-
       container.appendChild(box);
 
       function buildRowElement(ev, isNext) {
@@ -1440,33 +1498,25 @@
         return row;
       }
 
-      function renderEvents(events, status) {
+      function renderEvents(events) {
         list.replaceChildren();
-        if (!events.length) {
-          return;
-        }
-
+        if (!events.length) return;
         const now = Date.now();
         let nextIdx = events.findIndex(ev => ev.ts >= now);
         if (nextIdx === -1) nextIdx = events.length - 1;
-
         const visibleCount = Math.max(8, Number(cfg.visibleCount ?? 8));
         let startIdx = Math.max(0, nextIdx - 3);
-        let endIdx = Math.min(events.length, startIdx + visibleCount);
-
+        const endIdx = Math.min(events.length, startIdx + visibleCount);
         startIdx = Math.max(0, endIdx - visibleCount);
-
         const visibleSlice = events.slice(startIdx, endIdx);
-
         visibleSlice.forEach((ev, idx) => {
-          const isNext = (startIdx + idx) === nextIdx;
-          list.appendChild(buildRowElement(ev, isNext));
+          list.appendChild(buildRowElement(ev, (startIdx + idx) === nextIdx));
         });
       }
 
       async function refreshCalendar() {
         const result = await fetchGoogleCalendarEvents(cfg);
-        renderEvents(result.events, result.status);
+        renderEvents(result.events);
       }
 
       refreshCalendar();
@@ -1476,21 +1526,51 @@
     }
     initCalendar();
 
-    function renderTextSection(container, data) {
+    function renderCollapsibleSection(container, data, idPrefix) {
       container.replaceChildren();
-      const heading = document.createElement("h2");
-      heading.className = "section-title";
-      heading.textContent = data.title || "SEZIONE";
-      container.appendChild(heading);
+      const title = data.title || "SEZIONE";
+      const isOpen = Boolean(data.defaultOpen);
+      const panelId = `${idPrefix}-panel`;
+
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "accordion-trigger section-title";
+      trigger.setAttribute("aria-expanded", String(isOpen));
+      trigger.setAttribute("aria-controls", panelId);
+
+      const label = document.createElement("span");
+      label.textContent = title;
+
+      const indicator = document.createElement("span");
+      indicator.className = "accordion-indicator";
+      indicator.setAttribute("aria-hidden", "true");
+      indicator.textContent = isOpen ? "−" : "+";
+
+      trigger.append(label, indicator);
+
+      const panel = document.createElement("div");
+      panel.className = "accordion-panel";
+      panel.id = panelId;
+      panel.hidden = !isOpen;
+
       (data.paragraphs || []).forEach(text => {
         const p = document.createElement("p");
         p.textContent = text;
-        container.appendChild(p);
+        panel.appendChild(p);
       });
+
+      trigger.addEventListener("click", () => {
+        const nextOpen = panel.hidden;
+        panel.hidden = !nextOpen;
+        trigger.setAttribute("aria-expanded", String(nextOpen));
+        indicator.textContent = nextOpen ? "−" : "+";
+      });
+
+      container.append(trigger, panel);
     }
 
-    renderTextSection(document.getElementById("bioSection"), SITE_CONTENT.biography);
-    renderTextSection(document.getElementById("visionSection"), SITE_CONTENT.vision);
+    renderCollapsibleSection(document.getElementById("bioSection"), SITE_CONTENT.biography, "bio");
+    renderCollapsibleSection(document.getElementById("visionSection"), SITE_CONTENT.vision, "vision");
 
     const topLinks = document.getElementById("topLinks");
     const contactLinks = document.getElementById("contactLinks");
@@ -1506,7 +1586,7 @@
       const openInSameTab =
         item.url.startsWith("mailto:") ||
         item.label === "Awesome Beats" ||
-        item.label === "Native Instrument IT Ambassador";
+        item.url.includes("Native-Instrument-IZotope-8-OFF");
       if (!openInSameTab) {
         a.target = "_blank";
         a.rel = "noopener";
@@ -1531,11 +1611,20 @@
     downloadList.replaceChildren();
     if (SITE_CONTENT.downloads.length) {
       SITE_CONTENT.downloads.forEach(item => {
+        const wrap = document.createElement("div");
+        wrap.className = "download-item";
         const a = document.createElement("a");
         a.href = item.file || "#";
         a.textContent = item.name;
         if (item.file) a.setAttribute("download", "");
-        downloadList.appendChild(a);
+        wrap.appendChild(a);
+        if (item.cta) {
+          const hint = document.createElement("span");
+          hint.className = "download-cta-hint";
+          hint.textContent = item.cta;
+          wrap.appendChild(hint);
+        }
+        downloadList.appendChild(wrap);
       });
     } else {
       const empty = document.createElement("span");
@@ -1613,7 +1702,7 @@
     SITE_CONTENT.extraSections.forEach(section => {
       const article = document.createElement("section");
       article.className = "extra-text-section";
-      renderTextSection(article, section);
+      renderCollapsibleSection(article, section, `extra-${Math.random().toString(36).slice(2, 7)}`);
       extraSectionsContainer.appendChild(article);
     });
     document.querySelector("footer").textContent = SITE_CONTENT.footer;
